@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1319">
+<title>Far afield · Stray Signals</title>
+<meta name="description" content="Browse 5,376 generative prints from seven Sage Ross fiddle tunes, played in eleven genres by Mode Collapse and drawn by Harmonium and Kaleidoblot.">
+<meta property="og:title" content="Far afield · Stray Signals">
+<meta property="og:description" content="See the same performance through two drawings. Follow a tune as it changes across eleven genres.">
+<style>
+:root{color-scheme:dark;background:#0c1319;color:#f6eedb;font:16px/1.5 system-ui}
+*{box-sizing:border-box}
+body{max-width:1330px;margin:auto;padding:clamp(16px,3.6vw,56px)}
+header,nav,.heading,.names{display:flex;align-items:baseline;justify-content:space-between;gap:.7em}
+header{font-size:.75em;text-transform:uppercase;color:#a4c4c5;letter-spacing:.15em}
+nav{justify-content:flex-start;gap:1.4em;margin:1.8em 0 1em;border-bottom:1px solid #31404b}
+nav a{color:#aec3c6;padding:.65em 0;border-bottom:2px solid transparent}
+a{color:inherit;text-decoration:none}
+nav a[aria-current],a:hover{color:#ffcf8d;border-color:currentColor}
+h1,h2{font:normal clamp(3.5em,7vw,6.4em)/1 Georgia,serif;letter-spacing:-.045em;margin:.32em 0 .16em}
+h2{font-size:clamp(1.3em,2.05vw,1.75em);margin:.44em 0 .08em;letter-spacing:-.018em}
+p{color:#b7c7ce;margin:.25em 0;max-width:68ch}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2em 1.3em}
+article{min-width:0}
+.diptych{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+img{display:block;width:100%;height:auto;aspect-ratio:1;background:#09131c}
+a:hover img,a:focus-visible img{outline:1px solid #e1b373;outline-offset:1px}
+small{font-size:.84em;color:#9ab7bc}
+.arrow{color:#ddb982;font-size:1.2em}
+.names{font-size:.88em;color:#c6d6d8;padding:.45em 0 0}
+footer{font-size:.88em;margin:3.5em 0 0;padding-top:1.4em;border-top:1px solid #31404b}
+footer a{color:#edc794}
+@media(max-width:930px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){main{grid-template-columns:1fr;gap:1.65em}header{font-size:.68em}nav{margin-top:1em;gap:1em}h1{font-size:3.2em}}
+</style>
+<header><a href="./">Stray Signals</a><span>5,376 prints</span></header>
+<h1>Far afield</h1>
+<p id="lead">Seven fiddle tunes by Sage Ross. Eleven bands take each tune through 320 changes. Harmonium and Kaleidoblot draw the same performance side by side.</p>
+<nav aria-label="Browse"><a id="genre" href="./">By genre</a><a id="tune" href="?by=tune">By tune</a></nav>
+<main></main>
+<footer>
+<p>Arrangements and variations by <a href="https://github.com/ragesoss/mode-collapse/tree/81764a810fcbdaa62ebdba099eb80c03ae595389/tunes">Mode Collapse</a>. Compositions by Sage Ross under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://github.com/ragesoss/stray-signals/tree/bf7d341de42caafbeffb21a7e590c54d1505ddfd/walk">Stray Signals</a> after Jeff Palmer’s <a href="https://jpalmer.dev/2022/07/harmonium/">Harmonium</a> and Akshay Nair’s <a href="https://ediblemonad.dev/creative-coding/kaleidoblot">Kaleidoblot</a>.</p>
+<p><a href="https://github.com/ragesoss/stray-signals-collection#far-afield">How the prints were made</a> · <a href="stray-signals-license.txt">Stray Signals licence</a> · <a href="kaleidoblot-license.txt">Kaleidoblot licence</a></p>
+</footer>
+<script>
+const $=id=>document.getElementById(id)
+const params=new URLSearchParams(location.search)
+const by=params.has('genre')?'genre':params.has('tune')||params.get('by')==='tune'?'tune':'genre'
+const other=by==='genre'?'tune':'genre'
+const title=s=>s[0].toUpperCase()+s.slice(1)
+const main=document.querySelector('main')
+function add(parent,tag,text,href,cls){
+ const node=document.createElement(tag)
+ if(href)node.href=href
+ if(text)node.textContent=text
+ if(cls)node.className=cls
+ parent.append(node)
+ return node
+}
+function index(rows){
+ $(by).setAttribute('aria-current','page')
+ const pick=params.get(by)
+ const selected=rows.filter(r=>r[by]===pick)
+ const inside=selected.length>0
+ if(inside){
+   document.querySelector('h1').textContent=title(pick)
+   document.title=title(pick)+' · Far afield'
+   $('lead').textContent=(pick==='techno'?'Each performance moves through all seven electronic styles. ':'')+
+      'Choose the left print for Harmonium or the right for Kaleidoblot. Open the pair to compare both series.'
+   add(document.querySelector('nav'),'a','Overview ↗','sheet.html?'+new URLSearchParams({[by]:pick,order:'overview'}))
+ }
+ const entries=inside?selected:[...new Set(rows.map(r=>r[by]))].map((v,i)=>{
+   const group=rows.filter(r=>r[by]===v)
+   return group[i%group.length]
+ })
+ for(const r of entries){
+   const href='?'+new URLSearchParams({[by]:r[by]})
+   const sheet=(study,order='series')=>'sheet.html?'+new URLSearchParams({study,genre:r.genre,tune:r.tune,order})
+   const card=add(main,'article')
+   const pair=add(card,'div',null,null,'diptych')
+   for(const study of ['Harmonium','Kaleidoblot']){
+     const link=add(pair,'a',null,inside?sheet(study):href)
+     const image=add(link,'img')
+     image.alt=title(r.genre)+' · '+r.tune+' · '+study
+     image.width=image.height=192
+     image.loading='lazy'
+     image.src='index/'+r.id+'-'+study[0]+'.webp'
+   }
+   const name=add(card,'a',null,inside?sheet('','pairs'):href,'heading')
+   add(name,'h2',title(r[inside?other:by]))
+   add(name,'span','↗',null,'arrow')
+   const caption=add(card,'div',null,null,'names')
+   if(inside){
+    add(caption,'a','Harmonium',sheet('Harmonium'))
+    add(caption,'a','Both',sheet('','pairs'))
+    add(caption,'a','Kaleidoblot',sheet('Kaleidoblot'))
+   }else{
+    add(caption,'span',by==='genre'?'7 tunes':'11 genres')
+    add(caption,'span',by==='genre'?r.tune:title(r.genre))
+   }
+ }
+}
+if(['order','study','at'].some(k=>params.has(k)))location.replace('sheet.html'+location.search)
+else fetch('index.json').then(r=>r.json()).then(index).catch(()=>main.textContent='The index could not be loaded.')
+</script>
+</html>

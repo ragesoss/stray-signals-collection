@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Far afield · Stray Signals</title>
+<meta name="description" content="Follow a melody through Harmonium and Kaleidoblot. Compare two drawings at the same instant and render a full print in your browser.">
+<style>
+:root{color-scheme:dark;background:#0c1219;color:#f0eadc;font:16px/1.42 system-ui}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1580px;padding:clamp(12px,3vw,44px)}
+h1,h2{font:normal clamp(2.8rem,5vw,4.8rem)/1.1 Georgia,serif;margin:0;letter-spacing:-.03em}
+h2{font-size:1.6rem;margin:1em 0 .45em;letter-spacing:0}
+p{color:#b4bdc4;margin:.45rem 0 1rem}header{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}
+small,.sub{color:#94b8bb;display:block;font-size:.84rem}
+nav,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{padding:.6rem 0;border-block:1px solid #24343f;margin-bottom:20px}
+select,button,.link{font:inherit;color:inherit;background:#1a252f;border:1px solid #435563;border-radius:6px;padding:.46em .7em;max-width:100%;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+select:hover,button:hover,.link:hover{border-color:#f3ca81}
+a{color:#d7be92;text-decoration:none}a:hover{text-decoration:underline}
+.grid{display:grid;gap:20px 10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),1fr))}
+.grid button,.strip button{font:inherit;border:0;border-radius:0;padding:0;background:none;text-align:left;min-width:0}
+button:hover img,button:focus-visible img{outline:2px solid #ffd690;outline-offset:1px}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#09131c}
+button img{margin-bottom:.35rem}time{color:#dcc593;font-variant-numeric:tabular-nums}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+footer{margin-top:2rem;border-top:1px solid #24343f;padding-top:1rem}
+footer p{max-width:70ch;font-size:.88rem}
+dialog{width:100%;height:100%;max-height:100dvh;max-width:none;padding:8px 14px 16px;background:#080d13;border:0;margin:0}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem}
+body:has(dialog[open]){overflow:hidden}
+#art{min-height:0;width:auto;max-width:100%;flex:1;background:none;touch-action:pan-y pinch-zoom}
+#caption{text-align:center}#info{margin-left:auto;font-size:.9rem;color:#b2c4cb}
+#stamp{font-size:.78rem;color:#94b8bb;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:650px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.85rem;gap:15px 6px}
+ .strip{grid-template-columns:repeat(3,1fr)}.strip.two{grid-template-columns:repeat(2,1fr)}
+ select,button,.link{font-size:.88rem;padding:.58em .4em}
+ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #info{margin:0;grid-column:span 2}
+ header{gap:.3em}#stamp{display:none}p{font-size:.92rem}
+ dialog{padding:6px 4px 14px}.bar{gap:5px;justify-content:center}
+}
+</style>
+<a id="atlas" href="./" hidden>← Visual index</a>
+<header><h1>Far afield</h1><span id="stamp">Stray Signals &nbsp; / &nbsp; Prints</span></header>
+<p id="status">Loading the studio…</p>
+<nav>
+  <select id="order" aria-label="View">
+    <option value="recent">Newest prints</option>
+    <option value="overview">Overview</option>
+    <option value="series">Series</option>
+    <option value="pairs">Side by side</option>
+  </select>
+  <select id="study" aria-label="Study"><option value="">Both studies</option><option>Harmonium</option><option>Kaleidoblot</option></select>
+  <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+  <select id="tune" aria-label="Tune"><option value="">All tunes</option></select>
+  <span id="info"></span>
+  <a href="sampling.html" id="sampling" hidden>Compare intervals →</a>
+</nav>
+<main></main>
+<footer>
+  <p id="about" hidden>Browse the light edition at 448 pixels. Open a print and choose Render full size to rebuild it from the performance on this device. Dense drawings can take a minute. Changing prints cancels the job. Rendering may differ across browsers. <a href="stray-signals-license.txt">Stray Signals licence</a> · <a href="kaleidoblot-license.txt">Kaleidoblot licence</a></p>
+
+  <p>Seven fiddle tunes by Sage Ross, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Arrangements, performances and evolving variations by <a href="https://github.com/ragesoss/mode-collapse/tree/81764a810fcbdaa62ebdba099eb80c03ae595389/tunes">Mode Collapse</a>.</p>
+  <p>Drawn by <a href="https://github.com/ragesoss/stray-signals/tree/bf7d341de42caafbeffb21a7e590c54d1505ddfd/walk">Stray Signals</a> after Jeff Palmer’s <a href="https://jpalmer.dev/2022/07/harmonium/">Harmonium</a> and Akshay Nair’s <a href="https://ediblemonad.dev/creative-coding/kaleidoblot">Kaleidoblot</a>.</p>
+</footer>
+<dialog aria-label="Full print">
+  <img id="art" alt="">
+  <div id="caption"></div><small id="progress" role="status"></small>
+  <div class="bar">
+    <button id="back" aria-label="Previous print">←</button>
+    <button id="next" aria-label="Next print">→</button>
+    <button id="swap">Switch</button>
+    <button id="redraw" hidden>Render full size</button>
+    <a id="png" class="link" target="_blank">PNG ↗</a>
+    <button id="close">Close</button>
+  </div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id)
+const main=document.querySelector('main'), dialog=document.querySelector('dialog')
+const images=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){
+   e.target.src=e.target.dataset.src
+   images.unobserve(e.target)
+ }
+},{rootMargin:'220px'})
+const controls=['study','genre','tune','order']
+const query=new URLSearchParams(location.search)
+const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+const full=(r,t)=>r.study.toLowerCase()+'/'+r.id+'/'+String(t).padStart(4,'0')+'.png'
+let compact=false
+const thumb=(r,t)=>compact?full(r,t).replace('.png','.webp'):r.study.toLowerCase()+'/'+r.id+'/thumb/'+String(t).padStart(4,'0')+'.jpg'
+let rows=[], frames=[], current, last='', first=true, dirty=false, complete=false
+function remember(){
+ const params=new URLSearchParams()
+ for(const k of controls) if($(k).value)params.set(k,$(k).value)
+ history.replaceState(null,'',location.pathname+(params.size?'?'+params:''))
+}
+const styleAt=(r,t)=>r.styles?.findLast(x=>x[0]<=t)?.[1]||''
+function draw(){
+ dirty=false
+ const mode=$('order').value, pairs=mode==='pairs'
+ $('study').disabled=pairs
+ if(pairs)$('study').value=''
+ const selected=rows.filter(r=>['study','genre','tune'].every(k=>(pairs&&k==='study')||!$(k).value||r[k]===$(k).value))
+ const total=rows.reduce((n,r)=>n+r.images.length,0)
+ const available=selected.reduce((n,r)=>n+r.images.length,0)
+ $('status').textContent=total.toLocaleString()+' prints · '+new Set(rows.map(r=>r.id)).size+' performances · '+(complete?compact?'448 px previews · Render full size on request':'Collection complete':'Updates every 5 seconds')
+ $('info').textContent=available.toLocaleString()+' matching prints'
+ frames=[]
+ const tile=(r,t,label)=>{
+   const index=frames.push({r,t})-1
+   return '<button data-index="'+index+'"><img loading="lazy" decoding="async" alt="" data-src="'+thumb(r,t)+'">'+label+'<time>'+clock(t)+'</time><small>'+styleAt(r,t)+'</small></button>'
+ }
+ let html=''
+ if(mode==='recent'){
+   const newest=selected.flatMap(r=>r.images.map(([t,m])=>({r,t,m}))).sort((a,b)=>b.m-a.m).slice(0,96)
+   html='<div class="grid">'+newest.map(({r,t})=>tile(r,t,r.tune+'<small>'+r.genre+' · '+r.study+'</small>')).join('')+'</div>'
+   if(available>96)$('info').textContent='Latest 96 of '+available.toLocaleString()
+ }else{
+   for(const r of selected){
+     const other=pairs&&selected.find(x=>x.id===r.id&&x.study==='Kaleidoblot')
+     if(pairs&&(!other||r.study==='Kaleidoblot'))continue
+     const all=r.images.map(([t])=>t)
+     const times=mode==='overview'?Array.from({length:Math.min(6,all.length)},(_,i)=>all[all.length<=6?i:Math.round(i*(all.length-1)/5)]):all
+     const key=new URLSearchParams({order:'series',genre:r.genre,tune:r.tune,study:pairs?'':r.study})
+     const entry=(t)=>pairs?tile(r,t,'Harmonium · ')+tile(other,t,'Kaleidoblot · '):tile(r,t,'')
+     const visible=pairs?times.filter(t=>other.images.some(x=>x[0]===t)):times
+     html+='<h2><a href="?'+key+'">'+r.tune+'</a> · '+r.genre+'</h2><p>'+(pairs?'Harmonium / Kaleidoblot':r.study)+' · '+all.length+(pairs?' pairs':' prints')+'</p><div class="'+(mode==='series'?'grid':pairs?'strip two':'strip')+'">'+visible.map(entry).join('')+'</div>'
+   }
+ }
+ images.disconnect()
+ main.innerHTML=html||'<p>Waiting for prints in this selection.</p>'
+ main.querySelectorAll('img').forEach(img=>images.observe(img))
+}
+let worker,source,busy,blob,timer
+function stop(){
+ clearInterval(timer)
+ worker?.terminate()
+ worker=source=null
+ busy=false
+}
+function release(){
+ if(busy)stop()
+ if(blob)URL.revokeObjectURL(blob)
+ blob=null
+ $('progress').textContent=''
+}
+function reconstruct(){
+ if(busy){stop(); $('redraw').textContent='Render full size'; $('progress').textContent=''; return}
+ const {r,t}=current
+ const file=r.study.toLowerCase()+'/'+r.id+'/pulses.bin'
+ const began=performance.now()
+ function failed(){
+   stop()
+   $('progress').textContent='Could not render here. The 448 px preview remains available.'
+   $('redraw').textContent='Retry'
+ }
+ if(source!==file){
+  stop()
+  try{worker=new Worker('worker.js')}catch(e){failed();return}
+  source=file
+ }
+ busy=true
+ $('redraw').textContent='Cancel'
+ $('progress').textContent='Replaying…'
+ timer=setInterval(()=>{$('progress').textContent='Replaying · '+Math.floor((performance.now()-began)/1000)+' s'},500)
+ worker.onerror=failed
+ worker.onmessage=({data})=>{
+   if(!data.png){failed();return}
+   busy=false
+   clearInterval(timer)
+   blob=URL.createObjectURL(data.png)
+   $('art').src=$('png').href=blob
+   $('png').download=r.id+'-'+r.study+'-'+t+'.png'
+   $('png').hidden=false
+   $('redraw').hidden=true
+   $('progress').textContent='Rendered locally in '+((performance.now()-began)/1000).toFixed(1)+' s'
+ }
+ worker.postMessage({file,t})
+}
+$('redraw').onclick=reconstruct
+function show(r,t){
+ release()
+ current={r,t}
+ const other=rows.find(x=>x.id===r.id&&x.study!==r.study&&x.images.some(a=>a[0]===t))
+ const index=r.images.findIndex(a=>a[0]===t)
+ $('back').disabled=index<=0
+ $('next').disabled=index+1===r.images.length
+ $('swap').disabled=!other
+ $('swap').textContent=other?.study||'Waiting'
+ $('swap').onclick=()=>show(other,t)
+ $('redraw').hidden=!compact
+ $('redraw').textContent='Render full size'
+ $('png').hidden=compact
+ if(compact)$('art').src=thumb(r,t)
+ else $('art').src=$('png').href=full(r,t)
+ if(compact){
+   const link=new URLSearchParams({order:$('order').value,study:r.study,tune:r.tune,genre:r.genre,at:t})
+   history.replaceState(null,'','?'+link)
+ }
+ $('art').alt=r.tune+' · '+r.study+' · '+clock(t)
+ $('caption').textContent=r.tune+' · '+r.genre+(styleAt(r,t)?' / '+styleAt(r,t):'')+' · '+r.study+' · '+clock(t)+' · '+(index+1)+' / '+r.images.length
+ document.title=r.tune+' · '+r.genre+' · '+r.study+' · '+clock(t)+' · Far afield'
+ if(!dialog.open)dialog.showModal()
+}
+function move(delta){
+ const {r,t}=current
+ const next=r.images[r.images.findIndex(x=>x[0]===t)+delta]
+ if(next)show(r,next[0])
+}
+main.onclick=e=>{
+ const f=frames[e.target.closest('button')?.dataset.index]
+ if(f)show(f.r,f.t)
+}
+$('back').onclick=()=>move(-1)
+$('next').onclick=()=>move(1)
+$('close').onclick=()=>dialog.close()
+dialog.onclose=()=>{document.title="Far afield · Stray Signals";release();stop();if(compact)remember();if(dirty)draw()}
+dialog.onkeydown=e=>{
+ if(e.key==='ArrowLeft')move(-1)
+ if(e.key==='ArrowRight')move(1)
+ if(e.key==='ArrowUp'||e.key==='ArrowDown')$('swap').click()
+}
+let start
+$('art').ontouchstart=e=>{start=e.touches.length===1?e.touches[0].clientX:null}
+$('art').ontouchend=e=>{
+ if(start==null)return
+ const d=e.changedTouches[0].clientX-start
+ if(Math.abs(d)>55)move(d<0?1:-1)
+}
+document.querySelector('nav').onchange=()=>{draw();remember()}
+async function sync(){
+ try{
+  const raw=await (await fetch('live.json',{cache:'no-store'})).text()
+  if(raw===last)return
+  const result=JSON.parse(raw)
+  compact=!!result.compact
+  $('about').hidden=!compact
+  $('atlas').hidden=!compact
+  if(compact){
+   $('stamp').textContent='Stray Signals   /   Prints'
+   $('order').querySelector('option[value="recent"]')?.remove()
+   if(!$('order').value)$('order').value='overview'
+  }
+  rows=result.rows||result
+  complete=!!result.complete
+  $('sampling').hidden=!result.sampling
+  for(const k of ['genre','tune'])for(const o of [...$(k).options])
+   if(o.value&&!rows.some(r=>r[k]===o.value))o.remove()
+  for(const k of ['genre','tune'])for(const r of rows)
+   if(![...$(k).options].some(o=>o.value===r[k]))$(k).add(new Option(r[k]))
+  if(first){
+   if(complete&&!query.has('order'))$('order').value='overview'
+   for(const k of controls)if(query.has(k)&&[...$(k).options].some(o=>o.value===query.get(k)))$(k).value=query.get(k)
+   first=false
+  }
+  if(dialog.open)dirty=true
+  else draw()
+  if(!last&&query.has('at')){
+    const r=rows.find(x=>x.study===$('study').value&&x.genre===$('genre').value&&x.tune===$('tune').value)
+    const t=Number(query.get('at'))
+    if(r?.images.some(x=>x[0]===t))show(r,t)
+  }
+  last=raw
+ }catch(error){$('status').textContent='Waiting for the local preview server…'}
+ finally{if(!complete)setTimeout(sync,5000)}
+}
+sync()
+</script>
+</html>

@@ -1,0 +1,18 @@
+# Far afield
+
+[Browse the prints](https://ragesoss.github.io/stray-signals-collection/)
+
+Seven original fiddle tunes, eleven bands and two ways of drawing the same performance. Choose a genre or tune, then open a series in Harmonium, Kaleidoblot or both. The times under the prints are minutes and seconds from the start of the performance. Use the left and right arrows to move in time and the up and down arrows to switch drawings.
+
+[Mode Collapse](https://github.com/ragesoss/mode-collapse/tree/81764a810fcbdaa62ebdba099eb80c03ae595389) makes 320 edits to each melody. It gradually releases linked repeats and phrase endings, changes the harmony and lets the players take more liberties. Ambient lasts 32 minutes per tune. The other performances last 16 minutes each. Techno moves between UK garage, bass house, electro house, future bass, trap, dubstep and brostep in one continuous take. Its labels follow the bass and drums through those transitions.
+
+[Stray Signals](https://github.com/ragesoss/stray-signals/tree/bf7d341de42caafbeffb21a7e590c54d1505ddfd/walk) listens to timed musical events. The drawings receive no titles or genre labels. The first print is at 24 seconds. Later samples move up to six seconds either side of a 30-second interval. Both studies use the same times.
+
+The index uses small paired previews. A series loads larger WebPs as you scroll. Choose **Render full size** to draw a print locally from the beginning of its performance. Forward steps within a series can reuse the drawing. Devices and browsers can differ in speed and rasterization. The gallery is silent.
+
+## Credits
+
+- Sage Ross composed [Chatbot Psychosis, Cognitive Surrender, Em’s Dash, Mode Collapse, Perplexity Waltz, Shitposter’s Hornpipe and Solventless Hop](https://github.com/ragesoss/mode-collapse/tree/81764a810fcbdaa62ebdba099eb80c03ae595389/tunes), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mode Collapse arranged, varied and performed them.
+- Stray Signals made Harmonium after [Jeff Palmer’s description of his drawing process](https://jpalmer.dev/2022/07/harmonium/).
+- Kaleidoblot adapts [Akshay Nair’s six original films](https://ediblemonad.dev/creative-coding/kaleidoblot) and [source](https://git.ediblemonad.dev/art-playground-love/tree/art/kaleidoscope?id=0b30f1d0e66e3019f94b929cf1a2f54d788e108f) for musical performance.
+- The browser renderer includes code from [Stray Signals](stray-signals-license.txt) and adaptations of Akshay Nair’s Kaleidoblot, Entropy and Flow under the [MIT notice](kaleidoblot-license.txt).
