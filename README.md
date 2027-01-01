@@ -10,6 +10,10 @@ Seven original fiddle tunes, eleven bands and two ways of drawing the same perfo
 
 The index uses small paired previews. A series loads larger WebPs as you scroll. Choose **Render full size** to draw a print locally from the beginning of its performance. Forward steps within a series can reuse the drawing. Devices and browsers can differ in speed and rasterization. The gallery is silent.
 
+## Learning the prints
+
+[Watch the GAN training run](https://ragesoss.github.io/stray-signals-collection/gan/). One StyleGAN2-ADA model starts from random weights and learns from 2,304 prints by each visualizer. It sees 256 × 256 images without labels. Eleven complete performances, one per genre, stay out of training. The same 48 random inputs return in every snapshot. Follow a single position over time or compare any two stages.
+
 ## Credits
 
 - Sage Ross composed [Chatbot Psychosis, Cognitive Surrender, Em’s Dash, Mode Collapse, Perplexity Waltz, Shitposter’s Hornpipe and Solventless Hop](https://github.com/ragesoss/mode-collapse/tree/81764a810fcbdaa62ebdba099eb80c03ae595389/tunes), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mode Collapse arranged, varied and performed them.

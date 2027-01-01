@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1319">
+<title>Learning the prints · Far afield</title>
+<meta name="description" content="Watch the same 48 inputs change as one GAN learns from 4,608 Harmonium and Kaleidoblot prints. Play the run, follow a single sample, or compare two stages.">
+<style>
+:root{color-scheme:dark;background:#0c1319;color:#f6eedb;font:16px/1.45 system-ui;--gold:#ffcf8d;--muted:#b0c7cb;--line:#30404b;--aqua:#9dded4;--panel:#131f29}
+*{box-sizing:border-box}
+body{max-width:1320px;margin:auto;padding:clamp(16px,3vw,42px)}
+header,.row,.tools,.transport,.samplebar,footer,figcaption,.pair,.subhead{display:flex;align-items:center;gap:.75em;flex-wrap:wrap}
+header,.row,.tools,footer,figcaption,.subhead{justify-content:space-between}
+header,.eyebrow{font-size:.76em;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+a{color:var(--gold);text-underline-offset:.2em}
+header a{color:var(--muted);text-decoration:none}
+a:hover{color:white}
+h1,h2{font:normal clamp(3em,5.8vw,5.5em)/1.03 Georgia,serif;letter-spacing:-.05em;margin:.36em 0 .12em}
+h1 em{color:var(--gold);font-weight:normal}
+h2{font-size:2em;letter-spacing:-.03em;margin:.2em 0}
+p{color:var(--muted);margin:.4em 0;max-width:66ch}
+#intro{max-width:82ch}
+#live{display:flex;align-items:center;gap:.65em}
+#live:before{content:'';width:.55em;height:.55em;background:var(--aqua);border-radius:50%}
+.tools{margin-top:1.45em;padding-bottom:.7em;border-bottom:1px solid var(--line)}
+button,select{font:inherit;color:var(--muted);cursor:pointer;background:transparent;border:1px solid transparent;border-radius:.35em;min-height:2.55em;white-space:nowrap;padding:.25em .7em}
+button:enabled:hover,select:hover{color:white;background:#1c2b38}
+button[aria-pressed=true]{color:var(--gold);background:#2c2a26;border-color:#665339}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+select{background:var(--panel);border-color:var(--line)}
+.pair,.samplebar{gap:.25em;flex-wrap:nowrap}
+#samplebar{font-variant-numeric:tabular-nums}
+#compare{border-color:var(--line)}
+#compare[aria-pressed=true]{border-color:var(--gold)}
+#compare:before{content:'◧';margin-right:.45em}
+#controls{display:grid;grid-template-columns:auto minmax(140px,1fr) auto;gap:1em;align-items:center;padding:.9em 0}
+.transport{gap:.3em;flex-wrap:nowrap}
+#play{background:var(--gold);color:#15202a;min-width:5.8em;font-weight:600}
+#play:hover{background:#ffe0b4}
+#latest{border-color:var(--line)}
+.arrow{font-size:1.12em;min-height:2.3em;min-width:2.15em;padding:0}
+.track{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5em;font-variant-numeric:tabular-nums}
+.track output{min-width:7em;text-align:right;color:var(--gold);font-weight:500}
+input[type=range]{accent-color:var(--gold);width:100%;min-width:0;margin:0;height:2.1em;cursor:ew-resize}
+#pin{grid-template-columns:auto minmax(0,1fr) auto;border-top:1px solid var(--line);padding:.6em 0}
+#pin label{color:var(--aqua);margin-right:.6em}
+#pin input{accent-color:var(--aqua)}
+#pin output{color:var(--aqua)}
+#stage{display:grid;gap:clamp(10px,1.8vw,26px)}
+#stage.double{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0;min-width:0}
+figcaption,.subhead,footer,#hint{font-size:.88em;color:var(--muted)}
+figcaption{margin:0 0 .7em}
+figcaption strong{color:#ece6d8;font-weight:550}
+#left strong{color:var(--aqua)}
+#right strong{color:var(--gold)}
+.sheet{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,.45vw,7px)}
+.double .sheet{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tile{position:relative;border:0;border-radius:0;padding:0;cursor:zoom-in;aspect-ratio:1;min-height:0;min-width:0}
+.tile canvas{display:block;width:100%;height:auto}
+.tile:enabled:hover{outline:2px solid var(--gold);outline-offset:1px}
+.tile span{position:absolute;left:0;bottom:0;background:#0c1319dd;color:white;font-size:.8em;line-height:1.8;padding:0 .6em;opacity:0}
+.tile:hover span,.tile:focus-visible span{opacity:1}
+.single{display:block;width:min(100%,58vh,510px);margin:auto;aspect-ratio:1;object-fit:contain}
+#stage.focused:not(.double){max-width:760px;margin:auto}
+#strip{display:flex;gap:.55em;max-width:760px;margin:1em auto .6em}
+#strip button{min-width:0;flex:1;padding:.25em;font-size:.82em;border-radius:0}
+#strip img{display:block;aspect-ratio:1;width:100%;margin-bottom:.35em}
+#hint{text-align:center;margin:.8em auto}
+#error{color:var(--gold)}
+article{display:grid;grid-template-columns:1fr 1.4fr;gap:2em;margin:2.4em 0 1.6em;padding-top:1.6em;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding-top:1em;gap:.4em}
+#loading{background:var(--panel);padding:2em;margin:2em 0}
+[hidden]{display:none!important}
+@media(max-width:900px){.sheet{grid-template-columns:repeat(6,minmax(0,1fr))}.double .sheet{grid-template-columns:repeat(4,minmax(0,1fr))}#controls{gap:.55em}.tools{font-size:.92em}}
+@media(max-width:700px){
+ body{font-size:15px}
+ header{font-size:.68em;letter-spacing:.09em}
+ h1{font-size:clamp(2.1em,9vw,3.4em);margin-top:.6em}
+ #intro{font-size:.95em}
+ .tools{margin-top:1em;gap:.35em}
+ .tools button{padding:.25em .55em}
+ .pair{gap:.1em}
+ #samplebar{order:3;justify-content:center;width:100%}
+ #controls{grid-template-columns:1fr auto;padding:.65em 0 .3em;gap:.25em}
+ #track{grid-row:2;grid-column:1/-1}
+ #pin label{margin:0}
+ #pin{gap:.45em}
+ .sheet{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .double .sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .double figcaption{display:block}
+ figcaption span{display:block}
+ #strip{gap:.15em}
+ #strip button{font-size:.73em}
+ article{display:block;margin-top:1.5em}
+ .arrow{min-height:2.45em}
+}
+@media(max-width:365px){.tools{font-size:.82em}.transport{gap:.12em}#play{min-width:5em}#latest,select{padding:.2em .4em}.sheet{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<header><a href="../">← Far afield</a><span id="live">GAN study 01</span></header>
+<main>
+<h1>Learning the <em>prints</em></h1>
+<p id="intro">One GAN learns from 4,608 Harmonium and Kaleidoblot prints. Each square follows the same random input from the first batch onward.</p>
+<p id="loading" role="status">Loading the latest sheet…</p>
+<section id="viewer" aria-label="Training gallery" hidden>
+<div class="tools">
+ <div class="pair"><button id="all" aria-pressed="true">All 48</button><button id="one" aria-pressed="false">One sample</button></div>
+ <div class="samplebar" id="samplebar" hidden>
+  <button class="arrow" id="prevSample" aria-label="Previous sample">←</button>
+  <span id="number"></span><button class="arrow" id="nextSample" aria-label="Next sample">→</button>
+ </div>
+ <button id="compare" aria-pressed="false">Compare</button>
+</div>
+<div class="track" id="pin" hidden>
+ <label for="reference">A · Hold</label>
+ <input id="reference" type="range" min="0" max="0" value="0"><output id="pinned" for="reference"></output>
+</div>
+<div id="controls">
+ <div class="transport">
+  <button id="play">▶ Play</button>
+  <button class="arrow" id="prev" aria-label="Previous snapshot">←</button>
+  <button class="arrow" id="next" aria-label="Next snapshot">→</button>
+  <select id="rate" aria-label="Playback speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+ </div>
+ <div class="track" id="track">
+  <input type="range" min="0" max="0" value="0" id="scrub" aria-label="Training snapshot">
+  <output id="current" for="scrub"></output>
+ </div>
+ <button id="latest">Latest</button>
+</div>
+<div id="stage" aria-busy="true">
+ <figure id="left" hidden><figcaption><strong></strong><span></span></figcaption><div class="sheet"></div><img class="single" hidden alt=""></figure>
+ <figure id="right"><figcaption><strong></strong><span></span></figcaption><div class="sheet"></div><img class="single" hidden alt=""></figure>
+</div>
+<div id="strip" hidden></div>
+<p id="hint"></p>
+</section>
+<p id="error" role="status" hidden></p>
+<article>
+ <div><div class="eyebrow">Harmonium × Kaleidoblot</div><h2>What does it pick up?</h2>
+ <p><a href="../">Explore the original prints ↗</a></p></div>
+ <div>
+ <p>Look for a brush stroke that returns in another square, or a patch of colour that begins to fold into a pattern. Compare two moments to see which shapes survive.</p>
+ <p>StyleGAN2-ADA started with random weights. It sees 2,304 prints from each visualizer at 256 × 256 pixels, with no labels. The 768 prints from eleven other performances stay out of training.</p>
+ <p>One kimg means 1,000 images shown during training, including repeat visits to the same prints. We save the first batch, then a sheet every 8 kimg up to 1,000 kimg.</p>
+ </div>
+</article>
+</main>
+<footer><span>Far afield · Sage Ross · Mode Collapse · Stray Signals</span><a href="https://github.com/ragesoss/stray-signals-collection#credits">Credits and sources ↗</a></footer>
+<script>
+const el = id => document.getElementById(id)
+const panes = [el('left'), el('right')]
+const cache = new Map()
+const pad = n => String(n).padStart(2,'0')
+const label = n => n ? n.toLocaleString('en-US')+' kimg' : 'First batch'
+const file = (n,s) => 'frames/'+n+'/'+(s ? pad(s-1) : 'grid')+'.webp'
+let frames = [], at = 0, pin = 0, sample = 0, lastSample = 1, compare = false
+let follow = true, playing = false, timer, revision = 0, poll, stripKey = ''
+const last = () => frames.length - 1
+const current = () => frames[at]
+function setView(){
+ const urls=new URLSearchParams(location.hash.slice(1))
+ const position = frames.indexOf(Number(urls.get('at')))
+ follow = !urls.has('at') || position < 0
+ at = follow ? last() : position
+ const selected = Number(urls.get('sample'))
+ sample = Number.isInteger(selected) && selected >= 1 && selected <= 48 ? selected : 0
+ const ref = frames.indexOf(Number(urls.get('compare')))
+ compare = urls.has('compare') && ref >= 0
+ pin = compare ? ref : 0
+}
+function link(){
+ const params = new URLSearchParams()
+ if(!follow) params.set('at',current())
+ if(sample) params.set('sample',sample)
+ if(compare) params.set('compare',frames[pin])
+ history.replaceState(null,'',location.pathname+location.search+(params.size?'#'+params:''))
+}
+function prepare(url){
+ if(cache.has(url))return cache.get(url)
+ const img = new Image()
+ img.src = url
+ const ready = img.decode().then(()=>img)
+ cache.set(url,ready)
+ ready.catch(()=>{if(cache.get(url)===ready)cache.delete(url)})
+ if(cache.size>7)cache.delete(cache.keys().next().value)
+ return ready
+}
+function pause(){
+ clearTimeout(timer)
+ playing = false
+ el('play').textContent = '▶ Play'
+}
+function seek(index){
+ pause()
+ at = Math.max(0,Math.min(last(),index))
+ follow = at===last()
+ render()
+}
+function select(n){
+ if(sample)lastSample=sample
+ sample=n
+ pause()
+ render()
+}
+function selectStep(delta){select((sample-1+delta+48)%48+1)}
+for(const pane of panes){
+ const grid=pane.querySelector('.sheet')
+ for(let i=0;i<48;i++){
+  const button=document.createElement('button')
+  button.className='tile'
+  const tile=document.createElement('canvas')
+  tile.width=tile.height=128
+  button.setAttribute('aria-label','Follow sample '+(i+1))
+  const tag=document.createElement('span')
+  tag.textContent=pad(i+1)
+  button.append(tile,tag)
+  button.onclick=()=>{
+   select(i+1)
+   el('one').focus({preventScroll:true})
+   if(el('controls').getBoundingClientRect().top<0)el('viewer').scrollIntoView()
+  }
+  grid.append(button)
+ }
+}
+function show(pane,i,img){
+ const grid=pane.querySelector('.sheet')
+ const single=pane.querySelector('.single')
+ grid.hidden=!!sample
+ single.hidden=!sample
+ if(sample){
+  single.src=img.src
+  single.alt='Generated sample '+sample+' · '+label(frames[i])
+ }else if(grid.dataset.src!==img.src){
+  grid.querySelectorAll('canvas').forEach((tile,j)=>{
+   tile.getContext('2d').drawImage(img,(j%8)*128,Math.floor(j/8)*128,128,128,0,0,128,128)
+  })
+  grid.dataset.src=img.src
+ }
+ pane.querySelector('strong').textContent=compare
+  ? (pane===panes[0]?'A · ':'B · ')+label(frames[i])
+  : (frames[i]?'About '+(frames[i]*1000).toLocaleString('en-US'):'16')+' training images seen'
+ pane.querySelector('figcaption span').textContent='Sheet '+(i+1)+' of '+frames.length
+}
+function strip(){
+ const bar=el('strip')
+ bar.hidden=!sample
+ if(!sample)return
+ const key=sample+'-'+last()
+ if(stripKey!==key){
+  stripKey=key
+  bar.replaceChildren()
+  const count=Math.min(5,frames.length)
+  for(let j=0;j<count;j++){
+   const i=Math.round(j*last()/Math.max(count-1,1))
+   const button=document.createElement('button')
+   const image=document.createElement('img')
+   image.loading='lazy'
+   image.alt=''
+   image.src=file(frames[i],sample)
+   button.append(image,frames[i]||'First')
+   button.title=label(frames[i])
+   button.setAttribute('aria-label','Jump to '+label(frames[i]))
+   button.dataset.index=i
+   button.onclick=()=>seek(i)
+   bar.append(button)
+  }
+ }
+ for(const button of bar.children)button.setAttribute('aria-pressed',Number(button.dataset.index)===at)
+}
+function controls(){
+ el('all').setAttribute('aria-pressed',!sample)
+ el('one').setAttribute('aria-pressed',!!sample)
+ el('compare').setAttribute('aria-pressed',compare)
+ el('pin').hidden=!compare
+ el('samplebar').hidden=!sample
+ el('number').textContent='Sample '+pad(sample)+' / 48'
+ el('prev').disabled=at===0
+ el('next').disabled=el('latest').disabled=at===last()
+ el('play').disabled=last()===0
+ el('play').textContent=playing?'Ⅱ Pause':'▶ Play'
+ for(const [input,output,index] of [['scrub','current',at],['reference','pinned',pin]]){
+  el(input).max=last()
+  el(input).value=index
+  el(input).setAttribute('aria-valuetext',label(frames[index]))
+  el(output).textContent=label(frames[index])
+ }
+ el('hint').textContent=sample?'Use the arrows beside the sample number to change inputs.':'Select a square to follow one sample through training.'
+}
+async function render(scrubbing=false){
+ const token=++revision
+ clearTimeout(timer)
+ controls()
+ link()
+ el('stage').setAttribute('aria-busy','true')
+ try{
+  if(scrubbing){
+   await new Promise(resolve=>setTimeout(resolve,70))
+   if(token!==revision)return
+  }
+  const [right,left]=await Promise.all([prepare(file(current(),sample)),compare?prepare(file(frames[pin],sample)):null])
+  if(token!==revision)return
+  el('error').hidden=true
+  el('left').hidden=!compare
+  el('stage').classList.toggle('double',compare)
+  el('stage').classList.toggle('focused',!!sample)
+  if(compare)show(panes[0],pin,left)
+  show(panes[1],at,right)
+  strip()
+  if(playing && at<last()){
+   for(const n of frames.slice(at+1,at+3))prepare(file(n,sample)).catch(()=>{})
+   timer=setTimeout(()=>{
+    at++
+    follow=at===last()
+    render()
+   },1000/Number(el('rate').value))
+  }else pause()
+ }catch(e){
+  if(token!==revision)return
+  pause()
+  el('error').textContent='This sheet could not load. Choose another moment or refresh to retry.'
+  el('error').hidden=false
+ }finally{
+  if(token===revision)el('stage').setAttribute('aria-busy','false')
+ }
+}
+el('play').onclick=()=>{
+ if(playing){pause();return}
+ playing=true
+ if(at===last())at=0
+ follow=false
+ render()
+}
+el('rate').onchange=()=>{if(playing)render()}
+el('prev').onclick=()=>seek(at-1)
+el('next').onclick=()=>seek(at+1)
+el('latest').onclick=()=>seek(last())
+el('scrub').oninput=e=>{pause();at=Number(e.target.value);follow=at===last();render(true)}
+el('reference').oninput=e=>{pin=Number(e.target.value);render(true)}
+el('all').onclick=()=>select(0)
+el('one').onclick=()=>select(sample||lastSample)
+el('prevSample').onclick=()=>selectStep(-1)
+el('nextSample').onclick=()=>selectStep(1)
+el('compare').onclick=()=>{
+ compare=!compare
+ if(compare && pin===at)pin=at===0 ? last() : 0
+ render()
+}
+document.addEventListener('keydown',e=>{
+ if(!frames.length||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return
+ if(e.key==='ArrowRight')seek(at+1)
+ else if(e.key==='ArrowLeft')seek(at-1)
+ else if(e.key==='Escape'&&sample)select(0)
+ else if(e.key==='Escape'&&compare)el('compare').click()
+ else if(e.key===' '&&!e.target.matches('button,a'))el('play').click()
+ else return
+ e.preventDefault()
+})
+window.addEventListener('hashchange',()=>{
+ if(!frames.length)return
+ pause()
+ setView()
+ render()
+})
+async function refresh(){
+ clearTimeout(poll)
+ let finished=false
+ try{
+  const res=await fetch('study.json?v='+Math.floor(Date.now()/120000),{cache:'no-store'})
+  if(!res.ok)throw Error()
+  const data=await res.json()
+  if(!data.frames.length || data.frames.some((v,i)=>!Number.isInteger(v)||v<0||v>1000||(i&&v<=data.frames[i-1])))throw Error()
+  if(data.frames.length<frames.length)return
+  const first=!frames.length
+  const added=data.frames.length>frames.length
+  frames=data.frames
+  finished=data.status!=='Training'
+  el('live').textContent=data.status+' · '+frames[last()].toLocaleString('en-US')+' / 1,000 kimg'
+  if(first){
+   setView()
+   el('viewer').hidden=false
+   el('loading').hidden=true
+  }else if(follow)at=last()
+  if(added)render()
+ }catch(e){
+  el('loading').hidden=true
+  el('error').hidden=false
+  el('error').textContent='Could not check the latest snapshots. Retrying shortly.'
+ }finally{
+  if(!finished)poll=setTimeout(refresh,120000)
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+refresh()
+</script>
+</html>
