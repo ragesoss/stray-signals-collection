@@ -1,0 +1,145 @@
+{
+  "id": "spindle-v1-spindle-01-1000000",
+  "layers": [
+    {
+      "kernel": [
+        0,
+        262144
+      ],
+      "bias": [
+        262144,
+        264192
+      ]
+    },
+    {
+      "kernel": [
+        264192,
+        275456
+      ],
+      "bias": [
+        275456,
+        275544
+      ]
+    },
+    {
+      "kernel": [
+        275544,
+        423000
+      ],
+      "bias": [
+        423000,
+        423128
+      ],
+      "inputs": 128,
+      "outputs": 128,
+      "size": 8,
+      "edit": null
+    },
+    {
+      "kernel": [
+        423128,
+        533720
+      ],
+      "bias": [
+        533720,
+        533816
+      ],
+      "inputs": 128,
+      "outputs": 96,
+      "size": 16,
+      "edit": null
+    },
+    {
+      "kernel": [
+        533816,
+        589112
+      ],
+      "bias": [
+        589112,
+        589176
+      ],
+      "inputs": 96,
+      "outputs": 64,
+      "size": 32,
+      "edit": "shape"
+    },
+    {
+      "kernel": [
+        589176,
+        616824
+      ],
+      "bias": [
+        616824,
+        616872
+      ],
+      "inputs": 64,
+      "outputs": 48,
+      "size": 64,
+      "edit": null
+    },
+    {
+      "kernel": [
+        616872,
+        627240
+      ],
+      "bias": [
+        627240,
+        627264
+      ],
+      "inputs": 48,
+      "outputs": 24,
+      "size": 128,
+      "edit": null
+    },
+    {
+      "kernel": [
+        627264,
+        630720
+      ],
+      "bias": [
+        630720,
+        630736
+      ],
+      "inputs": 24,
+      "outputs": 16,
+      "size": 256,
+      "edit": "ink"
+    },
+    {
+      "kernel": [
+        630736,
+        631312
+      ],
+      "bias": [
+        631312,
+        631316
+      ],
+      "inputs": 16,
+      "outputs": 4,
+      "size": 256,
+      "rgb": true
+    }
+  ],
+  "checkpoint": "70e2442c565d7e0e78957ea364dd855269d016aa5cb279b9e7db5cb011162ba0",
+  "source": {
+    "rule": "far-afield/1",
+    "manifest": "208883d1a28f6d12205aa238e675a9050fec4bcddb381bb8b540e61142643839",
+    "counts": {
+      "train": 4608,
+      "validation": 768
+    },
+    "size": 256,
+    "pillow": "12.1.1",
+    "resize": "RGB Lanczos",
+    "sha256": {
+      "index.jsonl": "5d90b24e7341d800c2b46a08bddf1eeec06ef6bc9fce7ce196de7b9695de3300",
+      "train.zip": "bcb18f5790523e9df11ae4741e821be38b2c11ba51064135489bf437e8c5409b",
+      "validation.zip": "76831908163bb27cb488c70c0a411f1ae7848ff842366777041c01da69722931"
+    },
+    "info_sha256": "7b824da9e4be2fd84fbe84d9238f57dfa1702a0d4aec625ba7d8599a6feba1a4"
+  },
+  "hashes": {
+    "conv.wasm": "d76b68fdee55f7c0cb3927a8b6771846611f78e38051c37ddc9650f62250d257",
+    "weights.bin": "9c7e8d71e6a5ae8b73eaa7c28adfb23da19b31d44c0b7b44728a72dbf939a4a9"
+  }
+}

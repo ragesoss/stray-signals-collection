@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1319">
+<title>Spindle · Make a print · Far afield</title>
+<meta name="description" content="Choose a seed, change the shape or ink and save a 256 × 256 print. Spindle runs locally in your browser.">
+<style>
+:root{color-scheme:dark;background:#0c1319;color:#f6eedb;font:16px/1.5 system-ui;--gold:#ffcf8d;--muted:#b0c7cb;--line:#31414b;--cool:#a3dbd3}
+*{box-sizing:border-box}
+body{max-width:1250px;margin:auto;padding:clamp(16px,3.6vw,48px)}
+a{color:var(--gold);text-underline-offset:.21em}
+a:hover{color:white}
+header,footer,.row,.actions,.field,figcaption{display:flex;justify-content:space-between;align-items:center;gap:.75em}
+header,.kicker{font-size:.75em;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+header a{color:inherit;text-decoration:none}
+header{padding-bottom:1.25em;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.kicker{color:var(--cool)}
+h1,h2{font:normal clamp(3.4em,7.3vw,6.3em)/1 Georgia,serif;letter-spacing:-.055em;margin:.18em 0 .25em}
+h2{font-size:clamp(2rem,3.4vw,3rem);letter-spacing:-.035em;margin:0}
+em{color:var(--gold)}
+p{color:var(--muted);max-width:55ch;margin:.6em 0}
+.studio,.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,6vw,85px);padding:clamp(1.6rem,4vw,3.1rem) 0}
+.studio{min-height:500px}
+form{max-width:470px;margin-top:1.5em}
+label{display:block;margin-bottom:.4em;color:var(--muted);font-size:.9em}
+button,input,.save{font:inherit;color:var(--muted);border:1px solid var(--line);border-radius:.4em;padding:.6em 1em;min-height:2.8em;cursor:pointer;background:#14212b}
+button:enabled:hover,.save:hover{border-color:var(--gold);color:var(--gold)}
+input{width:100%;min-width:0;flex:1;cursor:text;color:white;font-size:1.1em;font-variant-numeric:tabular-nums;letter-spacing:.08em;background:#091017}
+button:disabled{opacity:.58;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#generate{background:var(--gold);border-color:var(--gold);color:#15202a;width:100%;margin-top:.7em;font-weight:650}
+#generate:enabled:hover{background:#ffe3b7;color:#132230}
+#status,.note{font-size:.89em}
+#status{color:var(--cool);min-height:1.5em}
+#status.problem{color:#ffb296}
+details{margin-top:1em}
+summary{cursor:pointer;color:var(--cool)}
+details label{margin:.7em 0 0}
+output{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{min-height:2em;cursor:pointer;accent-color:var(--gold);margin:0;padding:0}
+#reset{font-size:.84em}
+#caption{overflow-wrap:anywhere}
+#kind{flex-shrink:0}
+.actions{justify-content:flex-start;flex-wrap:wrap;font-size:.9em}
+#output{margin:0 auto;width:100%;max-width:470px}
+.frame{position:relative;aspect-ratio:1;background:#0a1016;display:grid;place-items:center;border:1px solid var(--line);padding:clamp(8px,1.4vw,16px)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:1}
+#empty{text-align:center;overflow-wrap:anywhere;padding:2em;color:var(--muted)}
+figcaption{margin-top:.85em;align-items:baseline;font-variant-numeric:tabular-nums}
+#caption{color:var(--gold);font-size:1.03em}
+#kind{color:var(--muted);font-size:.83em}
+#output .actions{margin-top:.7em}
+.save{text-decoration:none}
+#output button,#output a{min-height:2.5em;padding:.45em .85em}
+#history{padding:0 0 1.8em}
+#recent{display:flex;gap:10px;overflow:auto;padding:.4em 3px}
+#recent button{min-width:86px;max-width:100px}
+.selection,.model{border-top:1px solid var(--line);padding:2em 0}
+.row,footer{flex-wrap:wrap}
+#examples{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin-top:1.15em}
+.tile{padding:0;min-height:0;border:0;background:none;border-radius:0;font-size:.85em;line-height:2;text-align:left;font-variant-numeric:tabular-nums}
+.tile img{display:block;width:100%;aspect-ratio:1}
+.tile:hover img,.tile[aria-pressed=true] img{outline:2px solid var(--gold);outline-offset:1px}
+.tile[aria-pressed=true]{color:var(--gold)}
+.model{align-items:start}
+.model h2{margin-bottom:.35em}
+.links{display:grid;gap:.7em}
+.links a{display:flex;justify-content:space-between;gap:1em;align-items:baseline;border-bottom:1px solid var(--line);padding:.6em 0;text-decoration:none}
+.links small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:1.2em;color:var(--muted);font-size:.83em}
+[hidden]{display:none!important}
+@media(max-width:930px){#examples{grid-template-columns:repeat(4,minmax(0,1fr))}.studio{gap:1.4em}}
+@media(max-width:730px){
+ body{font-size:15px}
+ header{letter-spacing:.08em;font-size:.7em}
+ .studio,.model{grid-template-columns:1fr;gap:1em}
+ .studio{padding:1.5em 0}
+ form{max-width:none;margin-top:.85em}
+ h1{font-size:clamp(3.1em,11vw,4.2em)}
+ .kicker{font-size:.7em}
+ .row{gap:.4em}
+ .selection{padding-top:1.35em}
+ #status{min-height:0}
+ .field{gap:.4em}
+ .field button{padding:.6em .75em}
+ #output{max-width:410px}
+}
+@media(max-width:375px){#examples{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{font-size:.8em}}
+</style>
+<header><a href="../">← Far afield</a><a href="#selection">Sixteen prints</a><a href="#model">Get the model ↓</a></header>
+<main>
+<section class="studio" id="studio">
+ <div>
+  <div class="kicker">Spindle · 1,000 kimg</div>
+  <h1>Make a <em>print</em></h1>
+  <p>Each seed gives the model a starting point. Try a number, let chance choose one, or browse <a href="#selection">the selection</a>.</p>
+  <form id="form" novalidate>
+   <label for="seed">Seed · 0 to 4,294,967,295</label>
+   <div class="field">
+    <input id="seed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" required value="2043">
+    <button type="button" id="random">Random seed</button>
+   </div>
+   <details>
+    <summary>Change the shape and ink</summary>
+    <p class="note">Shape moves the larger forms. Ink brings out new colours and fine lines. Generate a print to see the result.</p>
+    <label for="shape">Shape <output id="shapeValue" for="shape">0.00</output></label>
+    <input type="range" id="shape" min="-1.35" max="1.35" step=".05" value="0">
+    <label for="ink">Ink <output id="inkValue" for="ink">0.00</output></label>
+    <input type="range" id="ink" min="-1.25" max="1.25" step=".05" value="0">
+    <button type="button" id="reset">Reset both</button>
+   </details>
+   <button type="submit" id="generate">Generate print</button>
+   <p class="note" id="cost">The first print downloads about 2.54 MB. Spindle runs on your device. Browse the examples without loading the model.</p>
+   <p role="status" id="status"></p>
+  </form>
+ </div>
+ <figure id="output">
+  <div class="frame">
+   <img id="print" alt="Generated print for seed 2043" src="examples/2043.png" width="256" height="256">
+   <span id="empty" hidden>Choose Generate print to draw this seed.</span>
+  </div>
+  <figcaption><span id="caption">Seed 2043</span><span id="kind">Studio PNG · 256 × 256</span></figcaption>
+  <div id="tools" class="actions"><a class="save" id="save" download="spindle-v1-1000-2043.png" href="examples/2043.png">Save PNG ↓</a><button id="copy">Copy print link</button></div>
+ </figure>
+</section>
+<section id="history" hidden>
+ <div class="kicker">Recent prints · this tab</div>
+ <div id="recent"></div>
+</section>
+<section id="selection" class="selection">
+ <div class="row"><h2>Sixteen prints</h2><span class="kicker">16 seeds</span></div>
+ <p>Choose a print to see its seed. Regenerate it as it is or try changing the two layers.</p>
+ <div id="examples"></div>
+</section>
+<section class="model" id="model">
+ <div>
+  <h2>Spindle</h2>
+  <p>Seven fiddle tunes played by eleven bands gave us two collections of drawings. Spindle learned from 4,608 of those prints, visiting them a million times in all. It started with random weights.</p>
+  <p>The same seed always starts in the same place. The two controls change a pair of layers for a single print. Set both to zero to get back to the beginning. Studio and browser pixels can differ slightly in rounding.</p>
+  <p class="note">Looking for a seed from our first experiment? Open the <a href="../gan/generate/first.html">original generator</a> under its original terms.</p>
+ </div>
+ <div>
+  <div class="links">
+   <a href="https://github.com/ragesoss/stray-signals-collection/releases/download/spindle-v1-1000/spindle-v1-1000.zip">Get Spindle ↓<small>CPU + browser · ZIP</small></a>
+   <a href="https://github.com/ragesoss/stray-signals-collection/releases/tag/spindle-v1-1000">Release and checksums ↗</a>
+   <a href="https://github.com/ragesoss/stray-signals-collection/blob/spindle-v1-1000/spindle/MODEL.md">Generate a cover from a tune ↗</a>
+  </div>
+  <p class="note">Spindle supports commercial use. The code is <a href="LICENSE.txt">BSD-2-Clause</a>. The weights and calibration are <a href="CC0-1.0.txt">CC0</a>. See the <a href="https://github.com/ragesoss/stray-signals-collection/blob/spindle-v1-1000/spindle/NOTICES.md">terms and source credits</a> for details.</p>
+ </div>
+</section>
+</main>
+<footer><span>Far afield · Sage Ross · Mode Collapse · Stray Signals</span><a href="https://github.com/ragesoss/stray-signals-collection#credits">Credits ↗</a></footer>
+<noscript>Use JavaScript to choose examples or generate a print. The download works without JavaScript.</noscript>
+<script type="module" src="print.mjs"></script>
+</html>

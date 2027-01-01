@@ -1,8 +1,18 @@
 # Far afield
 
-[Explore Far afield](https://ragesoss.github.io/stray-signals-collection/) · [Make a print](https://ragesoss.github.io/stray-signals-collection/gan/generate/) · [Get the model](https://github.com/ragesoss/stray-signals-collection/releases/tag/far-afield-1000)
+[Make a print with Spindle](https://ragesoss.github.io/stray-signals-collection/spindle/) · [Download Spindle](https://github.com/ragesoss/stray-signals-collection/releases/tag/spindle-v1-1000) · [Explore Far afield](https://ragesoss.github.io/stray-signals-collection/)
 
-We trained a generative adversarial network on images drawn by music. Now a fiddle tune picks its own starting image, and changes in the performance can pull that image apart. This is the public edition of the first combined Harmonium × Kaleidoblot experiment.
+Seven fiddle tunes gave us 5,376 drawings. We taught two models to make new prints from them. **Spindle** is the generator we use now.
+
+[![Seed 2043](spindle/examples/2043.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2043) [![Seed 2258](spindle/examples/2258.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2258) [![Seed 2053](spindle/examples/2053.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2053)
+
+Try one of sixteen prints or choose your own seed. Change the shape and ink, save a PNG or copy a link to the settings. The first draw loads about 2.54 MB and runs locally. Browsing the examples loads no model.
+
+Spindle started from random weights and trained on 4,608 original prints. You can use it in commercial projects. The [code is BSD-2-Clause](spindle/LICENSE.txt). Sage Ross dedicated the [weights and calibration to CC0](spindle/NOTICES.md). See the [model card](spindle/MODEL.md) to make a reproducible cover for a written tune, add a live worker or verify the CPU sampler.
+
+## The first experiment
+
+The galleries below follow our original Harmonium × Kaleidoblot model. A fiddle tune chooses its starting image and changes in the performance can pull that image apart. These older studies keep their original terms.
 
 [![Opening](gan/glitch/thumb/0.webp)](https://ragesoss.github.io/stray-signals-collection/gan/glitch/#walk/0) [![After 4 minutes and 37 seconds](gan/glitch/thumb/6925.webp)](https://ragesoss.github.io/stray-signals-collection/gan/glitch/#walk/6925) [![After 7 minutes and 20 seconds](gan/glitch/thumb/11000.webp)](https://ragesoss.github.io/stray-signals-collection/gan/glitch/#walk/11000)
 
@@ -34,7 +44,7 @@ The index uses small paired previews. A series loads larger WebPs as you scroll.
 
 [Watch the GAN training run](https://ragesoss.github.io/stray-signals-collection/gan/). One StyleGAN2-ADA model starts from random weights and learns from 2,304 prints by each visualizer. It sees 256 × 256 images without labels. Eleven complete performances, one per genre, stay out of training. The same 48 random inputs return in every snapshot. Follow a single position over time or compare any two stages.
 
-[Make a print](https://ragesoss.github.io/stray-signals-collection/gan/generate/) with the final generator. Browse 16 seeds chosen by Sage Ross, enter your own number or try a random one. The first generation loads about 62 MB to run locally. You can save a PNG, share a link to its seed or [download the full-precision generator](https://github.com/ragesoss/stray-signals-collection/releases/tag/far-afield-1000).
+[Revisit the first generator](https://ragesoss.github.io/stray-signals-collection/gan/generate/first.html) for noncommercial research and evaluation. Browse 16 seeds chosen by Sage Ross, enter your own number or try a random one. The first generation loads about 62 MB to run locally. You can save a PNG, share a link to its seed or [download the full-precision generator](https://github.com/ragesoss/stray-signals-collection/releases/tag/far-afield-1000).
 
 ## Credits
 
@@ -42,4 +52,4 @@ The index uses small paired previews. A series loads larger WebPs as you scroll.
 - Stray Signals made Harmonium after [Jeff Palmer’s description of his drawing process](https://jpalmer.dev/2022/07/harmonium/).
 - Kaleidoblot adapts [Akshay Nair’s six original films](https://ediblemonad.dev/creative-coding/kaleidoblot) and [source](https://git.ediblemonad.dev/art-playground-love/tree/art/kaleidoscope?id=0b30f1d0e66e3019f94b929cf1a2f54d788e108f) for musical performance.
 - The browser renderer includes code from [Stray Signals](stray-signals-license.txt) and adaptations of Akshay Nair’s Kaleidoblot, Entropy and Flow under the [MIT notice](kaleidoblot-license.txt).
-- The final generator uses [NVIDIA StyleGAN2](gan/generate/nvidia-license.txt) for noncommercial research and evaluation. The browser uses [ONNX Runtime Web](gan/generate/runtime/LICENSE) and its [third-party components](gan/generate/runtime/ThirdPartyNotices.txt).
+- The first generator uses [NVIDIA StyleGAN2](gan/generate/nvidia-license.txt) for noncommercial research and evaluation. Its browser version uses [ONNX Runtime Web](gan/generate/runtime/LICENSE) and its [third-party components](gan/generate/runtime/ThirdPartyNotices.txt).

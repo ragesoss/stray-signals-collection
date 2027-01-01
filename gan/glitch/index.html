@@ -14,7 +14,7 @@
 #type{flex:1}
 @media(max-width:750px){#palette{--cols:3}#palette button{font-size:.78rem}}
 </style>
-<header><a href="../../">← Far afield</a><a href="../openings/">Change the score</a><a href="../generate/">Make a print ↗</a></header>
+<header><a href="../../">← Far afield</a><a href="../openings/">Change the score</a><a href="../../spindle/">Make a print ↗</a></header>
 <h1>A tune <em>comes apart</em></h1>
 <p>One generator, two experiments. Follow a cover as the music strays from the written tune, then see what happens when sound changes the very last layer. This gallery is silent.</p>
 <nav><a id="walk" href="#walk/11000">Seventeen passes</a><a id="lab" href="#lab/mode-collapse/0/rgb">Glitch variations</a></nav>
@@ -37,7 +37,7 @@
    <p class="note">The piano plays the same tune seventeen times. Between passes Mode Collapse makes ten edits to the score. Each change enters the drawing when it sounds.</p>
   </div>
   <div id="controls">
-   <a class="label" href="../generate/#seed=1063">Seed 1063 ↗</a>
+   <a class="label" href="../generate/first.html#seed=1063">Seed 1063 ↗</a>
    <div class="buttons"><select id="type" aria-label="Tune"><option value="mode-collapse">Mode Collapse</option><option value="perplexity-waltz">Perplexity Waltz</option><option value="solventless-hop">Solventless Hop</option></select></div>
    <div class="buttons" id="bases"><button data-base="seed">Seed</button><button data-base="40">Let go · 40%</button><button data-base="0">Let go · 0%</button></div>
    <h2 id="method"></h2><p id="description"></p>
@@ -59,7 +59,7 @@
   <p class="note">The left print holds your chosen starting point. Choose a treatment to change the right print, or switch tunes to keep the same treatment.</p>
   <div class="grid" id="palette"></div>
   <h2>Letting go of the score</h2>
-  <p>All three tunes start from the same <a href="../generate/#seed=1063">seed</a> in this experiment. The <i>Let go</i> versions also change the 8, 32 and 128 pixel layers using the difference between the written fiddle part and a freely played take. The percentage is the player’s melody fidelity setting.</p>
+  <p>All three tunes start from the same <a href="../generate/first.html#seed=1063">seed</a> in this experiment. The <i>Let go</i> versions also change the 8, 32 and 128 pixel layers using the difference between the written fiddle part and a freely played take. The percentage is the player’s melody fidelity setting.</p>
   <p>Each treatment then changes the last 256 pixel convolution. At 6×, the added signal has six times the root mean square strength of the original weights. The difference treatments here always use the freest take. Every variation begins from the original model.</p>
   <p><a href="#walk/11000">Follow one cover through a performance →</a></p>
  </div>
