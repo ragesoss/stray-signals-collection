@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1319">
+<title>One written note · Far afield</title>
+<link rel="stylesheet" href="../exhibits.css">
+<style>
+#tunes{--cols:7}
+#tune{width:100%}
+#hero{margin-top:1.7em}
+@media(max-width:800px){#tunes{--cols:4}}
+@media(max-width:450px){#tunes{--cols:3}}
+</style>
+<header><a href="../../">← Far afield</a><a href="./">Variations on the score</a><a href="../glitch/">Glitch →</a></header>
+<h1>One written <em>note</em></h1>
+<p>Move one pitch before the tune begins. How much can that change the cover? We tried every note of seven tunes, both up and down, at three different intervals.</p>
+<p id="err" role="alert" hidden>The scores could not be loaded. Try refreshing the page.</p>
+<main hidden>
+<div class="hero" id="hero">
+ <div>
+  <div class="pair">
+   <figure><img id="original" alt=""><figcaption><a id="left" download>Full score ↓</a></figcaption></figure>
+   <figure><img id="changed" alt=""><figcaption><a id="right" download>One note changed ↓</a></figcaption></figure>
+  </div>
+  <div class="row"><small>Lossless prints · 256 × 256</small><button id="toggle" class="note" aria-pressed="false">Show original</button></div>
+ </div>
+ <div>
+  <div class="label" id="total"></div>
+  <div class="buttons"><select id="tune" aria-label="Choose a tune"></select></div>
+  <div class="buttons" id="step"><button data-n="1">Semitone</button><button data-n="2">Whole tone</button><button data-n="7">Fifth</button></div>
+  <p id="edit"></p>
+  <p id="diff" class="note"></p>
+  <a id="more" href="./">Change a whole phrase →</a>
+ </div>
+</div>
+<h2 class="heading">Choose a starting cover</h2>
+<div class="grid" id="tunes"></div>
+<h2>How close is close?</h2>
+<p>Across 6,132 edits, moving one note a semitone changed the average colour channel by at most 0.69 out of 255. For a whole tone the maximum was 1.53, and for a fifth it was 5.05. The closest two different tunes were 30.45 apart.</p>
+<p>To choose the pairs above we compared 16 × 16 thumbnails and kept the most changed layout for each tune and interval. The numbers shown use the full prints. Transposing the entire melody a whole tone left all seven covers exactly the same.</p>
+<p>Sixteen seed inputs form the starting palette. The tune’s rhythm, pitch intervals and contour determine the blend. A familiar contour pulls the input toward the original tune. <a href="./">Try turning off that pull for a longer edit.</a></p>
+</main>
+<footer><span>Tunes by Sage Ross · CC BY 4.0 · Mode Collapse · Stray Signals</span><a href="https://github.com/ragesoss/stray-signals-collection#credits">Credits and model notes ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id),put=(id,text)=>$(id).textContent=text
+let scores,tune,n
+function blink(active){
+ $('toggle').setAttribute('aria-pressed',active);put('toggle',active?'Show edit':'Show original')
+ $('changed').src=$(active?'left':'right').href
+ $('changed').alt=active?$('original').alt:$('edit').textContent
+}
+function draw(){
+ const [slug,v]=location.hash.slice(1).split('/')
+ tune=Object.hasOwn(scores,slug)?slug:'mode-collapse'
+ n=['1','2','7'].includes(v)?v:'7'
+ $('tune').value=tune
+ const s=scores[tune],sample=s.worst[n]
+ for(const el of $('step').children)el.setAttribute('aria-pressed',el.dataset.n===n)
+ for(const el of $('tunes').children)el.setAttribute('aria-pressed',el.dataset.slug===tune)
+ $('original').src=$('left').href='notes/'+tune+'.png';$('original').alt=s.name
+ $('right').href='notes/'+tune+'-'+n+'.png'
+ $('more').href='./#'+tune+'/cut-4-5'
+ put('total',s.count+' notes · '+s.count*2+' trials at this interval')
+ put('edit','Note '+(sample.index+1)+' moved '+(sample.step<0?'down ':'up ')+n+' semitone'+(n==='1'?'':'s')+'. This pair changed most at thumbnail size.')
+ put('diff','Mean change per colour channel at full size is '+sample.values[1].toFixed(2)+' out of 255.')
+ blink(false)
+}
+fetch('notes.json').then(r=>r.json()).then(data=>{
+ scores=data
+ for(const [slug,s] of Object.entries(scores)){
+  $('tune').add(new Option(s.name,slug))
+  const b=document.createElement('button'),im=new Image()
+  b.dataset.slug=slug;im.alt='';im.src='thumb/'+slug+'-written.webp'
+  b.append(im,s.name);b.onclick=()=>{location.hash=slug+'/'+n;$('hero').scrollIntoView({block:'center'})}
+  $('tunes').append(b)
+ }
+ for(const el of $('step').children)el.onclick=()=>location.hash=tune+'/'+el.dataset.n
+ $('tune').onchange=()=>location.hash=$('tune').value+'/'+n
+ $('toggle').onclick=()=>blink($('toggle').getAttribute('aria-pressed')!=='true')
+ addEventListener('hashchange',draw)
+ draw();document.querySelector('main').hidden=false
+}).catch(()=>{$('err').hidden=false})
+</script>
+</html>

@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en" data-public>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1319">
+<title>Seven openings · Variations on the score</title>
+<style>
+:root{background:#0c1319;color:#f6eedb;color-scheme:dark;--muted:#abc0c5;--line:#33464e;--gold:#ffcf8d;--blue:#92dcd2;--rose:#eda3bc;--inset:#13222b;font:16px/1.48 system-ui}
+*{box-sizing:border-box}
+body{max-width:1240px;margin:auto;padding:clamp(15px,3.1vw,42px)}
+a{color:var(--gold);text-underline-offset:.22em}
+header,footer,.row,nav,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+header,footer,.row{justify-content:space-between}
+header,.label{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+header a{color:var(--muted);text-decoration:none}
+h1,h2{font:normal clamp(2.65rem,5.3vw,4.9rem)/1.05 Georgia,serif;letter-spacing:-.047em;margin:.27em 0 .14em}
+h2{font-size:clamp(1.72rem,3vw,2.6rem);letter-spacing:-.035em;margin:0}
+em{color:var(--gold)}
+p{margin:.5em 0;max-width:79ch;color:var(--muted)}
+small,.small,footer,figcaption{font-size:.85rem;color:var(--muted)}
+button,select{font:inherit;color:inherit;background:var(--inset);border:1px solid var(--line);border-radius:.42rem;min-height:2.48em;padding:.42em .77em;cursor:pointer}
+button:hover:enabled,button[aria-pressed=true],select:hover{color:var(--gold);border-color:var(--gold)}
+button[aria-pressed=true]{background:#2d2a25}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+nav{gap:1.65em;margin:1.2rem 0 1.35rem;border-bottom:1px solid var(--line)}
+nav button{padding:.65em 0;border:none;border-radius:0;border-bottom:2px solid transparent;color:var(--muted)}
+nav button,nav button[aria-pressed=true]{background:none}
+nav a{margin-left:auto}
+#desk{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(355px,1fr);gap:clamp(20px,3.5vw,50px);align-items:start}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.3vw,16px)}
+figure{margin:0}
+img,canvas{display:block;width:100%}
+img{aspect-ratio:1;background:#080d12}
+figcaption{margin:.55em 0}
+figcaption a{font-size:.94rem}
+.roll{height:55px;background:#101d26}
+#look{margin:.7em 0 0;font-size:.81rem}
+#look button{color:var(--gold)}
+#toolbox{display:grid;gap:.8em;font-size:.91rem}
+#tune{font-weight:550;max-width:100%;font-size:1.02rem;min-width:0;flex:1}
+#toolbox .flex{gap:.42rem}
+#toolbox p{margin:.5em 0 0}
+#buttons,#forms{margin-bottom:.85em}
+#sizes{margin-bottom:.5em}
+#sizes select{padding:.2em .5em;min-height:2.12em}
+#formFrom{display:flex;align-items:center;gap:.6rem;color:var(--muted)}
+#formFrom select{color:var(--blue)}
+#donor{max-width:100%}
+#position{color:var(--blue);font-variant-numeric:tabular-nums}
+#track{position:relative;flex:1;min-width:0}
+#graph{height:51px}
+#range{cursor:ew-resize;appearance:none;position:absolute;inset:0;margin:0;width:100%;height:100%;background:transparent}
+#range::-webkit-slider-thumb{appearance:none;height:50px;width:4px;background:var(--gold)}
+#range::-moz-range-thumb{border:none;border-radius:0;height:50px;width:4px;background:var(--gold)}
+#readout{border-top:1px solid var(--line);padding-top:.7rem}
+#dist{font:2.3rem/1.1 Georgia,serif;letter-spacing:-.045em;color:var(--gold)}
+#ruler{width:100%;height:6px;position:relative;margin:.9em 0;background:#263843}
+#progress{background:var(--gold);height:100%;display:block}
+#ruler i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted)}
+#model{display:flex;align-items:center;gap:.4em;cursor:pointer;color:var(--blue);font-size:.86rem}
+input{accent-color:var(--gold)}
+#free{width:1.1em;height:1.1em;margin:0}
+.block,footer,details{border-top:1px solid var(--line);padding-top:1.55rem;margin-top:1.7rem}
+#sheetBox{overflow:auto;padding:4px 4px 12px;margin:1rem -4px 0;scrollbar-color:var(--line) transparent}
+#sheet{display:grid;grid-template-columns:minmax(100px,1.28fr) repeat(var(--cols),minmax(68px,1fr));gap:.85em .62em;align-items:center;min-width:min-content;font-size:.83rem;font-variant-numeric:tabular-nums}
+#sheet .hdr{color:var(--blue);align-self:end;text-align:center;font-weight:550}
+#sheet .name{position:sticky;left:-4px;background:#0c1319f7;padding:.3em .45em .3em .1em;z-index:1}
+.name span{display:block;font-size:.78rem;color:var(--muted)}
+#sheet button{border:none;background:none;min-height:0;padding:0;display:block;font-size:.82rem;color:var(--muted);border-radius:0}
+#sheet img{margin-bottom:.28em}
+#sheet button[aria-pressed=true] img,#sheet button:hover img{outline:2px solid var(--gold);outline-offset:2px}
+#sheet button[aria-pressed=true]{color:var(--gold)}
+#sheet .empty{text-align:center;color:var(--muted)}
+#sheet .source{text-align:center;font-size:.82rem;color:var(--muted)}
+#guide{margin-top:.9em}
+#guide a{font-size:.87rem}
+summary{cursor:pointer;color:var(--blue)}
+#figures{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;font-size:.89rem;margin:1em 0}
+#figures p{font-size:.86rem}
+#plot{margin:1.6em 0;font-size:.87rem}
+#plot select{max-width:100%}
+#dots{margin-top:1.25rem}
+#dots button,#axis{display:grid;width:100%;grid-template-columns:6rem 1fr;align-items:center;text-align:left}
+#dots button{padding:0;background:transparent;border:none;border-radius:0;border-bottom:1px solid var(--line);cursor:crosshair}
+#dots button:hover{background:var(--inset)}
+#dots canvas{height:34px;min-width:0}
+#axis{color:var(--muted);font-size:.8rem;margin-bottom:.85rem;grid-template-columns:6rem minmax(0,1fr)}
+#axis div{position:relative;display:flex;justify-content:space-between;align-items:center;height:1.5rem}
+#axis span{position:absolute;transform:translateX(-50%)}
+#hit{margin:.86em 0;min-height:1.5em;color:var(--gold)}
+#guide{align-items:baseline;gap:.48rem 1.13rem}
+#toolbox button,#tune{touch-action:manipulation}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.52em .58em;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:500;color:var(--blue)}
+td span{background:linear-gradient(to right,#77543480 var(--level),transparent var(--level));display:block}
+#info{margin-top:.8rem}
+#info a{margin-right:.8em}
+@media(max-width:940px){
+ #desk{grid-template-columns:1.35fr minmax(300px,1fr);gap:1.35rem}
+ #sheet{column-gap:.47rem}
+ #figures{gap:1.3rem}
+ th,td{padding:.48em .32em}
+}
+@media(max-width:770px){
+ body{font-size:15px}
+ #desk,#figures{grid-template-columns:minmax(0,1fr)}
+ #desk{gap:.9em}
+ #pair{max-width:560px;margin:auto}
+ #look{margin-top:.55em}
+ nav{gap:1.2em;margin:.7rem 0 1.2rem}
+ nav a{font-size:.8rem}
+ .roll{height:41px}
+ #toolbox{gap:.66rem}
+ .block,footer,details{padding-top:1.25rem;margin-top:1.3rem}
+ #sheet{grid-template-columns:82px repeat(var(--cols),minmax(74px,1fr));font-size:.77rem}
+ #sheet .name{overflow-wrap:anywhere}
+ #sheet button{font-size:.78rem}
+ #figures{font-size:.84rem}
+ #look span,figcaption span{font-size:.77rem}
+ figcaption.row{line-height:1.28;gap:.15rem;flex-direction:column;align-items:start}
+ header{font-size:.65rem;letter-spacing:.09em}
+ #guide{gap:.35rem .9rem}
+ #dots button,#axis{grid-template-columns:5.2rem minmax(0,1fr)}
+}
+@media(max-width:445px){
+ nav{gap:.75rem;font-size:.84rem}
+ nav a{font-size:.77rem}
+ #tune{font-size:.96rem}
+ #look span{width:52%}
+ h1{font-size:2.33rem}
+ button,select{padding:.4em .65em}
+ #toolbox{font-size:.86rem}
+ #buttons button{font-size:.8rem}
+}
+</style>
+<header><a href="single.html">One note</a><a href="../../">Far afield</a><a href="../glitch/">Glitch →</a></header>
+<h1>Variations on <em>the score</em></h1>
+<p>How much can a melody change and still look like itself? Each print starts from the written score. See <a href="single.html">one pitch change</a> up close.</p>
+<p role="alert" id="error" hidden></p>
+<main hidden>
+<nav aria-label="Ways to edit the score">
+ <button data-tab="form">Form</button><button data-tab="phrase">Phrases</button><button data-tab="prefix">Note by note</button>
+ <a class="small" href="#results">Results ↓</a>
+</nav>
+<section id="desk">
+ <div>
+  <div id="pair">
+   <figure><img id="left" alt=""><figcaption class="row"><a id="saveLeft" download></a><span id="leftSize"></span></figcaption><canvas class="roll" width="720" height="122" id="scoreLeft" aria-label="Reference melody"></canvas></figure>
+   <figure><img id="right" alt=""><figcaption class="row"><a id="saveRight" download></a><span id="rightSize"></span></figcaption><canvas class="roll" width="720" height="122" id="scoreRight" aria-label="Edited melody"></canvas></figure>
+  </div>
+  <div id="look" class="row small"><span id="key"></span><button id="blink" aria-pressed="false">Show original</button></div>
+ </div>
+ <div id="toolbox">
+  <div class="row"><select id="tune" aria-label="Choose a tune"></select><span class="label" id="structure"></span></div>
+  <div id="formPanel">
+   <div class="flex" id="forms"></div>
+   <label id="formFrom">Compare with <select id="ref"><option value="written">Full score</option><option value="AB">Just AB</option></select></label>
+   <p id="partText"></p>
+  </div>
+  <div id="phrasePanel" hidden>
+   <div class="flex" id="buttons">
+    <button data-edit="raise">+2</button><button data-edit="reverse">Reverse</button><button data-edit="paste">Replace</button><button data-edit="rest">Rest</button><button data-edit="cut">Cut</button>
+   </div>
+   <div class="row" id="sizes">
+    <select id="length" aria-label="Passage length"></select>
+    <select id="destination" aria-label="Bars to replace" hidden></select>
+   </div>
+  </div>
+  <div id="slider" hidden>
+   <div class="row"><label for="range" id="position"></label><small>Cover change</small></div>
+   <div class="flex">
+    <button id="prev" aria-label="Previous position">←</button>
+    <div id="track"><canvas id="graph" width="760" height="104"></canvas><input id="range" type="range" step="1" min="0" aria-label="Position"></div>
+    <button id="next" aria-label="Next position">→</button>
+   </div>
+   <p id="caption"></p>
+  </div>
+  <div id="readout">
+   <div class="row"><div><span id="dist"></span> <small> / 255</small></div><span class="label">Mean RGB change</span></div>
+   <div id="ruler"><span id="progress"></span><i id="nearest"></i><i id="typical"></i></div>
+   <div class="small" id="scale"></div>
+   <p class="small" id="context"></p>
+  </div>
+  <label id="model"><input type="checkbox" id="free">Turn off the pull toward familiar tunes</label>
+ </div>
+</section>
+<div class="flex" id="guide"></div>
+<section class="block">
+ <h2 id="sheetTitle"></h2>
+ <p id="sheetText" class="small"></p>
+ <div id="sheetBox"><div id="sheet"></div></div>
+</section>
+<section class="block" id="results">
+ <div class="row"><h2>Across all seven tunes</h2><span class="label" id="run"></span></div>
+ <p id="overview"></p>
+ <div id="plot">
+  <div class="row">
+   <div class="flex"><select id="span" aria-label="Length in the chart"></select><select id="focusTune" aria-label="Highlight a tune in the chart"></select></div>
+   <span class="small">One dot per trial · Selected tune in gold</span>
+  </div>
+  <div id="dots"></div>
+  <div id="axis">Mean Δ<div><b>0</b><span id="nearTag"></span><span id="midTag"></span><b>90</b></div></div>
+  <p class="small" id="hit"></p>
+ </div>
+ <div id="figures">
+  <div><table id="byLength"></table><p id="windows"></p></div>
+  <div><table id="byEdit"></table><p id="spread"></p></div>
+ </div>
+</section>
+<details><summary>What changed in the scores and how to read the numbers</summary>
+ <p>Each edit starts fresh. The generator, noise and sixteen reference prints stay fixed. The score provides note density, interval sizes, pitch spread, changes in direction, variation in note lengths and a relative pitch contour sampled in 512 time bins. No title, genre or performance enters the calculation.</p>
+ <p>Close contours pull the input up to 94% toward one of the seven originals. A cut shortens the tune, so more of the melody can land in different bins. Leaving a rest keeps the timeline intact. Turn off the pull above to see how the same generator responds without that stabilizer. The little melody diagrams fit each score to its own width.</p>
+ <p>In Form, A and B are the first two distinct written parts. A pickup appears once. The three longer forms keep their own full-score references. Choose Just AB to compare the same two-part starting structure across all seven tunes.</p>
+ <p>Bar numbers follow the Mode Collapse score. A phrase here means four bars starting at a four-bar boundary within a part. Replace copies a different passage from the same tune, including its rhythm. Identical donors are skipped. The short tail of Solventless Hop stays in place. The other treatments can start at any bar and cross a part boundary. Pitch changes apply at note onsets. Splices trim sustained notes at their boundaries.</p>
+ <p>These WebP previews save bandwidth. Measurements use the original lossless prints. See the <a href="https://github.com/ragesoss/stray-signals-collection#credits">sources and credits</a>.</p>
+ <p>We average the absolute red, green and blue differences over the full 256 × 256 image. Zero means identical pixels. The two marks on the scales show the closest and median distances between different original covers. This measures colour and position together. Edge correlation compares local contrast across a 32 × 32 grid, with 1 for identical edge patterns.</p>
+ <p>The plot puts the seven tunes in the same order from top to bottom within each row. A brighter patch means several trials overlap. The slider graph above uses a separate vertical scale for each series to make even small changes visible.</p>
+ <p>Counts include repeated musical material and edits that reproduce an original. Each row pools the trials shown, so longer tunes contribute more sliding windows. The seven tunes are also the seven reference scores. These results describe this catalogue.</p>
+ <div id="info" class="small"></div>
+</details>
+<footer><span>Fiddle tunes by Sage Ross · CC BY 4.0 · Mode Collapse</span><a href="single.html">Single-note tests ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), put=(id,text)=>$(id).textContent=text
+const make=(node,text,cls)=>{const el=document.createElement(node);el.textContent=text;if(cls)el.className=cls;return el}
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const series=n=>Array.from({length:n},(_,i)=>i)
+const fmt=n=>n.toFixed(2), median=a=>{const x=[...a].sort((a,b)=>a-b);return (x[Math.floor((x.length-1)/2)]+x[Math.floor(x.length/2)])/2}
+const get=async k=>{const r=await fetch(k+'.json');if(!r.ok)throw Error(k);return r.json()}
+const ops={raise:'Up a tone',reverse:'Reverse',paste:'Replace',rest:'Rest',cut:'Cut'}
+const descriptions={
+ raise:'Move every note starting here up a whole tone. Keep the rhythm.',
+ reverse:'Play the pitches in reverse order on the same written rhythm.',
+ paste:'Move the slider to borrow a different four-bar phrase from the same tune. The destination stays fixed.',
+ rest:'Remove the notes and leave the same span silent. The rest of the tune stays in place.',
+ cut:'Delete the bars and close the gap. Try Rest to remove the same notes while keeping the original length.'
+}
+const cases=[
+ ['Cut vs rest','mode-collapse','cut-4-6'],['When the rest moves more','solventless-hop','rest-4-9'],
+ ['A dramatic replacement','chatbot-psychosis','paste-1-9'],['Double A','cognitive-surrender','AA'],
+ ['A whole tone, in stages','ems-dash','prefix-84']
+]
+let manifest, library, slug, key, ref, free, tab, current, edit, start, size, donor, positions, lastSheet='', lastReport=''
+const file=(t,k)=>library[t].trials[k].files[free]
+const compact=document.documentElement.hasAttribute('data-public')
+const path=(t,k,ext=compact?'webp':'png')=>t+'/'+file(t,k)+'.'+ext
+const values=(t,k,base='written')=>base==='AB'?library[t].trials[k].vsAB[free]:library[t].images[file(t,k)].values
+const delta=(t,k,base)=>values(t,k,base)[1]
+const bars=(start,n)=>start+(n===1?'':'–'+(start+n-1))
+const barName=(p,n)=>'Bar'+(n===1?' ':'s ')+bars(p,n)
+const nearest=(choices,v)=>choices.reduce((x,y)=>Math.abs(x-v)<=Math.abs(y-v)?x:y)
+const donors=(t,p)=>Object.keys(library[t].trials).filter(k=>k.startsWith('paste-'+p+'-')).map(k=>Number(k.split('-')[2]))
+function phrase(t,op,n,p,d=1){
+ if(op==='paste'){
+  const valid=series(Math.floor(sum(library[t].bars)/4)).map(i=>4*i+1).filter(i=>donors(t,i).length)
+  const chosen=nearest(valid,p)
+  return 'paste-'+chosen+'-'+nearest(donors(t,chosen),d)
+ }
+ return op+'-'+n+'-'+Math.max(1,Math.min(sum(library[t].bars)-n+1,p))
+}
+function url(t,k,base='written',mode=free){
+ const params=new URLSearchParams()
+ if(base==='AB')params.set('ref','AB')
+ if(mode)params.set('free','1')
+ return '#'+t+'/'+k+(params.size?'?'+params:'')
+}
+function jump(t,k,base='written',mode=free,focus=false){
+ if(!library[t]?.trials?.[k]||!Object.hasOwn(library,t)||!Object.hasOwn(library[t].trials,k)){
+  t=manifest.tunes[0];k='AAB';base='written'
+ }
+ const oldSlug=slug
+ slug=t;key=k;current=library[t];free=Number(!!mode)
+ if(oldSlug!==slug){$('focusTune').value=slug;lastReport=''}
+ const [kind,a,b]=k.split('-')
+ tab=kind==='prefix'?'prefix':kind in ops?'phrase':'form'
+ ref=tab==='form'&&base==='AB'?'AB':'written'
+ if(tab==='phrase'){
+  edit=kind;size=edit==='paste'?4:Number(a);start=Number(edit==='paste'?a:b);donor=edit==='paste'?Number(b):null
+ }
+ history.replaceState(null,'',url(slug,key,ref))
+ paint()
+ if(focus)document.querySelector('nav').scrollIntoView({block:'start'})
+}
+function route(){
+ const [state,query]=location.hash.slice(1).split('?'), [s,k]=state.split('/'),params=new URLSearchParams(query)
+ jump(s,k,params.get('ref'),params.get('free')==='1')
+ if(state==='results')$('results').scrollIntoView()
+}
+function changeTune(t){
+ const k=tab==='form'?key:tab==='phrase'?phrase(t,edit,size,start,donor||1):
+  'prefix-'+Math.max(1,Math.round((positions.indexOf(key)+1)*library[t].notes.length/current.notes.length))
+ jump(t,k,ref)
+}
+function slider(){
+ const n=current.notes.length
+ if(tab==='prefix'){
+  positions=series(n).map(i=>'prefix-'+(i+1))
+  const j=Number(key.split('-')[1])
+  put('position',j+' of '+n+' notes')
+  put('caption','Raise the first '+j+' note'+(j===1?'':'s')+' by a whole tone. At the far right the entire tune has moved up and the cover returns to the original.')
+ }else{
+  const paste=edit==='paste'
+  $('length').disabled=paste
+  $('length').value=size
+  $('destination').hidden=!paste
+  if(paste){
+   const options=series(Math.floor(sum(current.bars)/4)).map(i=>4*i+1)
+   $('destination').replaceChildren(...options.map(v=>new Option('Into bars '+bars(v,4),v)))
+   $('destination').value=start
+   positions=donors(slug,start).map(j=>phrase(slug,'paste',4,start,j))
+  }else positions=series(sum(current.bars)-size+1).map(i=>phrase(slug,edit,size,1+i))
+  for(const el of $('buttons').children)el.setAttribute('aria-pressed',el.dataset.edit===edit)
+  put('position',paste?'From bars '+bars(donor,4):barName(start,size))
+  put('caption',descriptions[edit])
+ }
+ const i=positions.indexOf(key)
+ $('range').max=positions.length-1
+ $('range').value=i
+ $('range').setAttribute('aria-valuetext',$('position').textContent)
+ $('prev').disabled=i<=0
+ $('next').disabled=i>=positions.length-1
+ const c=$('graph'),ctx=c.getContext('2d'),w=c.width,h=c.height,d=positions.map(k=>delta(slug,k))
+ const scale=(h-6)/Math.max(1,...d)
+ ctx.clearRect(0,0,w,h)
+ ctx.beginPath()
+ for(const [j,v] of d.entries()){
+  const x=4+j*(w-8)/(d.length-1)
+  ctx.lineTo(x,h-3-v*scale)
+ }
+ ctx.strokeStyle='#92dcd2';ctx.lineWidth=3;ctx.stroke()
+ ctx.lineTo(w-4,h);ctx.lineTo(4,h);ctx.fillStyle='#92dcd222';ctx.fill()
+}
+function roll(canvas,which){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height
+ const {notes,unit,ab,beats}=current
+ const base=which===ref, n=current.trials[which].beats
+ const min=Math.min(0,notes[0][0]),x=t=>(t-min)*w/(n-min)
+ const pitches=notes.map(a=>a[2]),lo=Math.min(...pitches)-1,hi=Math.max(...pitches)+3
+ const colors=['#92dcd2','#ffcf8d','#eda3bc','#b6afdb']
+ ctx.clearRect(0,0,w,h)
+ function band(a,b,color){
+  ctx.fillStyle=color+'21';ctx.fillRect(x(a),0,x(b)-x(a),h)
+ }
+ function draw(a,b,p,c){
+  ctx.fillStyle=c
+  ctx.fillRect(x(a),h-7-(p-lo)/(hi-lo)*(h-13),Math.max(2,x(b)-x(a)-1),5)
+ }
+ function copy(a,b,to,c){
+  for(const [t,d,p] of notes){
+   if(t>=b||t+d<=a)continue
+   draw(Math.max(t,a)-a+to,Math.min(t+d,b)-a+to,p,c)
+  }
+ }
+ if(tab==='form'){
+  copy(min,0,min,colors[0])
+  let at=0
+  const original=which==='written'
+  const parts=original?current.form.match(/A′|[ABC]/g):which.split('')
+  for(const [i,id] of parts.entries()){
+   const [a,b]=original?[at,at+current.bars[i]*unit]:ab[id==='A'?0:1]
+   const c=colors[['A','B','C','A′'].indexOf(id)]
+   band(at,at+b-a,c);copy(a,b,at,c)
+   ctx.fillStyle=c;ctx.fillRect(x(at),0,1.6,h)
+   at+=b-a
+  }
+ }else if(tab==='prefix'){
+  const count=Number(key.split('-')[1])
+  band(min,notes[count]?.[0]??beats,colors[1])
+  for(const [i,[t,d,p]] of notes.entries())draw(t,t+d,p+(!base&&i<count?2:0),colors[Number(i<count)])
+ }else{
+  const a=(start-1)*unit,b=a+size*unit
+  if(base||edit!=='cut')band(a,b,colors[1])
+  if(base||['raise','reverse'].includes(edit)){
+   const inverted=notes.filter(([t])=>t>=a&&t<b).map(r=>r[2])
+   for(const [t,d,p] of notes){
+    const active=t>=a&&t<b
+    draw(t,t+d,base||!active?p:edit==='raise'?p+2:inverted.pop(),colors[Number(active)])
+   }
+  }else{
+   copy(min,a,min,colors[0]);copy(b,beats,edit==='cut'?a:b,colors[0])
+   if(edit==='paste')copy((donor-1)*unit,(donor+3)*unit,a,colors[1])
+   if(edit==='cut'){ctx.fillStyle=colors[1];ctx.fillRect(x(a)-2,0,4,h)}
+  }
+ }
+}
+function swap(active){
+ $('blink').setAttribute('aria-pressed',active)
+ put('blink',active?'Show edit':'Show original')
+ $('right').src=path(slug,active?ref:key)
+ $('right').alt=current.name+' · '+(active?$('saveLeft'):$('saveRight')).textContent
+}
+function paint(){
+ $('tune').value=slug
+ $('ref').value=ref
+ $('free').checked=!!free
+ put('structure',current.form)
+ for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab)
+ $('formPanel').hidden=tab!=='form'
+ $('phrasePanel').hidden=tab!=='phrase'
+ $('slider').hidden=tab==='form'
+ if(tab==='form'){
+  for(const b of $('forms').children)b.setAttribute('aria-pressed',b.textContent===key)
+  put('partText','A spans bars '+bars(1,current.ab[0][1]/current.unit)+' and B spans '+bars(1+current.ab[1][0]/current.unit,(current.ab[1][1]-current.ab[1][0])/current.unit)+'. The full score is '+current.form+'.'+(current.form.endsWith('′')?' A′ is the shorter ending.':''))
+ }else slider()
+ const label=key==='written'?'Full score':tab==='form'?key:tab==='phrase'?ops[edit]:'Up a tone'
+ put('saveLeft',(ref==='written'?'Full score':'AB')+' ↓')
+ put('saveRight',label+' ↓')
+ for(const [side,k] of [['Left',ref],['Right',key]]){
+  $('save'+side).href=path(slug,k)
+  const r=current.trials[k]
+  put(side.toLowerCase()+'Size',r.beats/current.unit+' bars · '+r.count+' notes')
+  roll($('score'+side),k)
+ }
+ $('left').src=path(slug,ref)
+ $('left').alt=current.name+' · '+$('saveLeft').textContent
+ swap(false)
+ put('key',tab==='form'?'A in teal · B in gold'+(current.form.includes('C')?' · C in pink':'')+(current.form.includes('′')?' · A′ in lilac':''):'Edited passage in gold')
+ const [low,d,edge]=values(slug,key,ref)
+ put('dist',fmt(d))
+ $('progress').style.width=Math.min(d,100)+'%'
+ const r=current.trials[key]
+ put('context','Edge correlation '+(edge>.9995&&d>0?'> 0.999':edge.toFixed(3))+' · '+(free?'Pull off':'Pull toward '+current.name+' '+(r.pull*100).toFixed(1)+'%'))
+ contact()
+ report()
+}
+function contact(){
+ const which=tab==='phrase'?[slug,size,edit==='paste'?'donors':'ops'].join('/'):''
+ const id=[tab,ref,free,which].join('/')
+ const sheet=$('sheet')
+ const active=()=>{
+  for(const el of sheet.querySelectorAll('button'))el.setAttribute('aria-pressed',el.dataset.tune===slug&&el.dataset.case===key)
+ }
+ if(lastSheet===id){active();return}
+ lastSheet=id;sheet.replaceChildren()
+ $('sheetBox').scrollLeft=0
+ const head=(names)=>{
+  sheet.style.setProperty('--cols',names.length)
+  sheet.append(make('div',''),...names.map(n=>make('div',n,'hdr')))
+ }
+ function row(t,name,subtitle,keys){
+  const label=make('div',name,'name')
+  label.append(make('span',subtitle))
+  sheet.append(label)
+  for(const k of keys){
+   if(!k){sheet.append(make('div','–','empty'));continue}
+   const b=k===ref?make('div','','source'):make('button',''),im=new Image()
+   b.dataset.case=k;b.dataset.tune=t
+   im.alt='';im.loading='lazy'
+   im.src=compact&&(tab==='form'||k==='written')?'thumb/'+t+'-'+file(t,k)+'.webp':path(t,k,'webp')
+   const d=delta(t,k,ref),v=k===ref?'Reference':fmt(d)
+   b.title=library[t].name+' · '+k.split('-').join(' ')+' · '+v
+   b.setAttribute('aria-label',b.title)
+   b.append(im,v)
+   if(k!==ref)b.onclick=()=>jump(t,k,ref,free,true)
+   sheet.append(b)
+  }
+ }
+ if(tab==='form'){
+  put('sheetTitle','Seven tunes, ten forms')
+  put('sheetText','Choose any print to compare it with '+(ref==='AB'?'AB':'the full score')+'. The number below each print gives the mean change. Scroll sideways for more forms.')
+  head(['Full',...manifest.forms])
+  for(const [t,s] of Object.entries(library))row(t,s.name,s.form,['written',...manifest.forms])
+ }else if(tab==='prefix'){
+  put('sheetTitle','A whole tone, in stages')
+  put('sheetText','Each percentage is the share of the tune’s notes raised from the beginning, rounded to the nearest note. The two ends match exactly.')
+  const steps=[.1,.25,.5,.75,.9,1]
+  head(['Full','1 note',...steps.map(x=>x*100+'%')])
+  for(const [t,s] of Object.entries(library))row(t,s.name,s.notes.length+' notes',['written','prefix-1',...steps.map(x=>'prefix-'+Math.round(s.notes.length*x))])
+ }else if(edit==='paste'){
+  put('sheetTitle','Borrow a phrase')
+  put('sheetText',current.name+' · Each row replaces the bars at left with the passage named above each column. Dashes mark identical phrases.')
+  const all=series(Math.floor(sum(current.bars)/4)).map(i=>4*i+1)
+  head(['Full',...all.map(x=>bars(x,4))])
+  for(const i of all)row(slug,'Into '+bars(i,4),'',['written',...all.map(j=>'paste-'+i+'-'+j).map(k=>current.trials[k]?k:null)])
+ }else{
+  put('sheetTitle','Same bars, different edits')
+  put('sheetText',current.name+' · The sheet samples every fourth starting bar. Use the slider for all positions.'+(size===4?' Replace shows the largest change for each destination. Choose it to explore all the alternatives.':''))
+  const kinds=Object.keys(ops).filter(k=>size===4||k!=='paste')
+  head(['Full',...kinds.map(k=>ops[k])])
+  for(let i=1;i+size-1<=sum(current.bars);i+=4){
+   const ks=kinds.map(k=>{
+    if(k!=='paste')return phrase(slug,k,size,i)
+    const candidates=donors(slug,i).map(j=>phrase(slug,k,4,i,j))
+    return candidates.sort((a,b)=>delta(slug,b)-delta(slug,a))[0]
+   })
+   row(slug,barName(i,size),'',['written',...ks])
+  }
+ }
+ active()
+}
+function plot(){
+ const target=$('focusTune').value, n=Number($('span').value), max=90
+ const keys=Object.keys(ops).filter(k=>k!=='paste'||n===4).concat(['AAB','AA','BB','BA'])
+ const between=manifest.different.map(d=>d[1])
+ const marks=[Math.min(...between),median(between)]
+ for(const [i,id] of ['nearTag','midTag'].entries()){
+  put(id,fmt(marks[i]));$(id).style.left=100*marks[i]/max+'%'
+ }
+ const hint='Choose a point to inspect its cover. The two lines mark the closest and median pairs of different tunes.'
+ put('hit',hint)
+ const dots=$('dots')
+ dots.replaceChildren()
+ for(const kind of keys){
+  const name=ops[kind]||kind, form=!(kind in ops)
+  const stem=kind==='paste'?'paste-':kind+'-'+n+'-'
+  const points=manifest.tunes.flatMap((t,i)=>{
+   const trials=form?[kind]:Object.keys(library[t].trials).filter(k=>k.startsWith(stem))
+   return trials.map(k=>({t,k,i,d:delta(t,k,form?ref:'written')}))
+  })
+  const button=make('button',name), canvas=document.createElement('canvas')
+  const typical=median(points.map(p=>p.d))
+  button.setAttribute('aria-label',name+' · inspect a trial near the median of '+fmt(typical))
+  button.append(canvas);dots.append(button)
+  const w=canvas.width=2*canvas.clientWidth, h=canvas.height=68, ctx=canvas.getContext('2d')
+  for(const v of marks){
+   ctx.fillStyle='#52636a';ctx.fillRect(w*v/max,0,2,h)
+  }
+  for(const active of [false,true]){
+   ctx.fillStyle=active?'#ffcf8d':form?'#92dcd2':'#92dcd293'
+   for(const p of points){
+    if((p.t===target)!==active)continue
+    p.x=6+(w-12)*p.d/max;p.y=9+p.i*(h-18)/6
+    ctx.beginPath();ctx.arc(p.x,p.y,active?6:4,0,Math.PI*2);ctx.fill()
+   }
+  }
+  function locate(e){
+   const r=canvas.getBoundingClientRect()
+   const x=2*(e.clientX-r.left),y=2*(e.clientY-r.top)
+   const distance=p=>e.type==='click'&&!e.detail||x<0?Math.abs(p.d-typical):Math.hypot(p.x-x,p.y-y)
+   return points.reduce((a,b)=>distance(a)<=distance(b)?a:b)
+  }
+  button.onpointermove=e=>{
+   const {k,t,d}=locate(e), [,a,b]=k.split('-')
+   const text=form?kind:kind==='paste'?'Replace '+bars(+a,4)+' with '+bars(+b,4):name+' · '+barName(+b,n)
+   put('hit',library[t].name+' · '+text+' · '+fmt(d))
+  }
+  button.onpointerleave=()=>put('hit',hint)
+  button.onclick=e=>{const p=locate(e);jump(p.t,p.k,ref,free,true)}
+ }
+}
+function report(){
+ const id=String(free)+ref
+ if(lastReport===id)return
+ lastReport=id
+ const all=Object.entries(library).flatMap(([t,d])=>Object.keys(d.trials).filter(k=>k!=='written').map(k=>[t,k]))
+ const group=pre=>all.filter(([,k])=>k.startsWith(pre+'-')).map(([t,k])=>delta(t,k))
+ const between=manifest.different.map(d=>d[1]),low=Math.min(...between),mid=median(between)
+ put('scale','Different originals · closest '+fmt(low)+' · median '+fmt(mid))
+ $('nearest').style.left=low+'%';$('typical').style.left=mid+'%'
+ put('run',all.length.toLocaleString('en-US')+' trials · '+(free?'Pull off':'Current mapping'))
+ const four=group('cut-4'),rest=group('rest-4'),pastes=group('paste')
+ put('overview','Cutting four bars moved the cover more than leaving the same bars silent in '+four.filter((d,i)=>d>rest[i]).length+' of '+four.length+' comparisons. Borrowing a different four-bar phrase from the same tune gave a median change of '+fmt(median(pastes))+'.')
+ function table(id,head,rows){
+  const table=$(id)
+  table.replaceChildren()
+  const h=table.createTHead().insertRow()
+  for(const title of head)h.append(make('th',title))
+  const body=table.createTBody()
+  for(const [name,...cells] of rows){
+   const r=body.insertRow()
+   r.insertCell().textContent=name
+   for(const v of cells){
+    const el=r.insertCell()
+    if(typeof v==='number'){
+     const bar=make('span',fmt(v))
+     bar.style.setProperty('--level',Math.min(100,v/mid*100)+'%')
+     el.append(bar)
+    }else el.textContent=v
+   }
+  }
+ }
+ table('byLength',['Median','1 bar','2 bars','4 bars','8 bars'],['raise','reverse','rest','cut'].map(k=>[ops[k],...manifest.lengths.map(n=>median(group(k+'-'+n)))]))
+ put('windows','Every possible starting bar, measured against the full score. The shading reaches full width at the median distance between different tunes.')
+ const groups=[['Replace 4 bars',pastes],...['AAB','AA','BB','BA','ABAB'].map(k=>[k,manifest.tunes.map(t=>delta(t,k,ref))]),['Other tunes',between]]
+ if(!free)groups.unshift(['One note ±2',manifest.note])
+ table('byEdit',['Edit','Trials','Median','Max'],groups.map(([k,v])=>[k,v.length.toLocaleString('en-US'),median(v),Math.max(...v)]))
+ put('spread','Forms measured from '+(ref==='AB'?'AB.':'the full score.')+(free?'':' The single-note row reuses the earlier independent pitch tests.'))
+ $('guide').replaceChildren(make('span','Try','label'))
+ for(const [text,t,k] of cases){
+  const a=make('a',text);a.href=url(t,k)
+  a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();jump(t,k,'written',free,true)}
+  $('guide').append(a)
+ }
+ plot()
+}
+async function init(){
+ manifest=await get('index')
+ library=Object.fromEntries(await Promise.all(manifest.tunes.map(async t=>[t,await get(t)])))
+ for(const [t,d] of Object.entries(library)){
+  $('tune').add(new Option(d.name,t))
+  $('focusTune').add(new Option(d.name,t))
+  const a=make('a',d.name)
+  a.href=t+'.json';$('info').append(a)
+ }
+ for(const n of manifest.lengths)for(const id of ['span','length'])$(id).add(new Option(n+' bar'+(n>1?'s':''),n))
+ $('span').value=4
+ $('focusTune').onchange=$('span').onchange=plot
+ let resize
+ window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(plot,130)})
+ for(const name of manifest.forms){
+  const b=make('button',name)
+  b.onclick=()=>jump(slug,name,ref)
+  $('forms').append(b)
+ }
+ for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>{
+  const target=el.dataset.tab
+  if(target===tab)return
+  jump(slug,target==='form'?'AAB':target==='phrase'?'cut-4-5':'prefix-'+Math.round(current.notes.length/2))
+ }
+ for(const b of $('buttons').children)b.onclick=()=>jump(slug,phrase(slug,b.dataset.edit,size,start,donor||1))
+ $('length').onchange=()=>jump(slug,phrase(slug,edit,Number($('length').value),start))
+ $('destination').onchange=()=>jump(slug,phrase(slug,'paste',4,Number($('destination').value),donor))
+ $('range').oninput=()=>jump(slug,positions[Number($('range').value)])
+ for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>jump(slug,positions[positions.indexOf(key)+step])
+ $('tune').onchange=()=>changeTune($('tune').value)
+ $('ref').onchange=()=>jump(slug,key,$('ref').value)
+ $('blink').onclick=()=>swap($('blink').getAttribute('aria-pressed')!=='true')
+ $('free').onchange=()=>jump(slug,key,ref,$('free').checked)
+ document.querySelector('nav a').onclick=e=>{e.preventDefault();$('results').scrollIntoView()}
+ window.addEventListener('hashchange',route)
+ document.querySelector('main').hidden=false
+ route()
+}
+init().catch(e=>{$('error').hidden=false;put('error','Could not load the scores. Refresh the page to retry.');console.error(e)})
+</script>
+</html>

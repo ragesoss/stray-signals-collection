@@ -1,6 +1,26 @@
 # Far afield
 
-[Browse the prints](https://ragesoss.github.io/stray-signals-collection/)
+[Explore Far afield](https://ragesoss.github.io/stray-signals-collection/) · [Make a print](https://ragesoss.github.io/stray-signals-collection/gan/generate/) · [Get the model](https://github.com/ragesoss/stray-signals-collection/releases/tag/far-afield-1000)
+
+We trained a generative adversarial network on images drawn by music. Now a fiddle tune picks its own starting image, and changes in the performance can pull that image apart. This is the public edition of the first combined Harmonium × Kaleidoblot experiment.
+
+[![Opening](gan/glitch/thumb/0.webp)](https://ragesoss.github.io/stray-signals-collection/gan/glitch/#walk/0) [![After 4 minutes and 37 seconds](gan/glitch/thumb/6925.webp)](https://ragesoss.github.io/stray-signals-collection/gan/glitch/#walk/6925) [![After 7 minutes and 20 seconds](gan/glitch/thumb/11000.webp)](https://ragesoss.github.io/stray-signals-collection/gan/glitch/#walk/11000)
+
+*Mode Collapse* by Sage Ross at the opening, 4:37 and 7:20. Select a still to follow the performance.
+
+## A cover for a tune
+
+[Move one written note](https://ragesoss.github.io/stray-signals-collection/gan/openings/single.html) or [change a phrase or the entire form](https://ragesoss.github.io/stray-signals-collection/gan/openings/). Sixteen selected inputs are blended according to the written melody. A close match to one of the seven reference tunes draws the input toward its familiar opening. Try disabling that pull to see how much it contributes.
+
+The longer study includes 4,344 trials, including controls and repeated material. Removing four bars moved the cover more than leaving the same bars silent in 152 of 181 comparisons. [Solventless Hop](https://ragesoss.github.io/stray-signals-collection/gan/openings/#solventless-hop/rest-4-9) went the other way in every four-bar window. The single-note comparisons use lossless PNGs. The larger study uses WebP previews with measurements taken on the original PNGs.
+
+[Watch a cover come apart](https://ragesoss.github.io/stray-signals-collection/gan/glitch/) in seventeen stills. The piano arrangement changes over successive passes. We compare it to an unchanged performance on the same clock. A recent departure bends colour and fine lines, while deeper layers remember one turn of the difference signal.
+
+[Try the glitch variations](https://ragesoss.github.io/stray-signals-collection/gan/glitch/#lab/mode-collapse/0/rgb) for a different experiment. Three fiddle tunes share seed 1063. Change how faithfully the player follows the tune, then compare the waveform, spectrum and difference treatments. Both galleries are silent. They load precomputed prints without downloading the model.
+
+## Source prints
+
+[Browse by genre](https://ragesoss.github.io/stray-signals-collection/?by=genre) · [Browse by tune](https://ragesoss.github.io/stray-signals-collection/?by=tune)
 
 Seven original fiddle tunes, eleven bands and two ways of drawing the same performance. Choose a genre or tune, then open a series in Harmonium, Kaleidoblot or both. The times under the prints are minutes and seconds from the start of the performance. Use the left and right arrows to move in time and the up and down arrows to switch drawings.
 

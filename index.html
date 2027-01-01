@@ -4,9 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c1319">
 <title>Far afield · Stray Signals</title>
-<meta name="description" content="Browse 5,376 generative prints from seven Sage Ross fiddle tunes, played in eleven genres by Mode Collapse and drawn by Harmonium and Kaleidoblot.">
+<meta name="description" content="A GAN learns from Harmonium and Kaleidoblot. Browse 5,376 source prints, change a fiddle tune’s cover and see it unravel during a performance.">
 <meta property="og:title" content="Far afield · Stray Signals">
-<meta property="og:description" content="See the same performance through two drawings. Follow a tune as it changes across eleven genres.">
+<meta property="og:description" content="From seven fiddle tunes to 5,376 prints, one model and a cover that changes with the music.">
 <style>
 :root{color-scheme:dark;background:#0c1319;color:#f6eedb;font:16px/1.5 system-ui}
 *{box-sizing:border-box}
@@ -14,9 +14,10 @@ body{max-width:1330px;margin:auto;padding:clamp(16px,3.6vw,56px)}
 header,nav,.heading,.names{display:flex;align-items:baseline;justify-content:space-between;gap:.7em}
 header{font-size:.75em;text-transform:uppercase;color:#a4c4c5;letter-spacing:.15em}
 nav{justify-content:flex-start;gap:1.4em;flex-wrap:wrap;margin:1.8em 0 1em;border-bottom:1px solid #31404b}
-#gan{margin-left:auto}
-#gan,#make{color:#ffcf8d}
-@media(max-width:570px){nav{font-size:.85em}#gan{margin-left:0}}
+header{flex-wrap:wrap;padding-bottom:1.1em;border-bottom:1px solid #31404b}
+header div{display:flex;flex-wrap:wrap;gap:.72em 1.5em;letter-spacing:.09em}
+#make{color:#ffcf8d}
+@media(max-width:570px){nav{font-size:.85em}header div{letter-spacing:.04em;gap:.65em 1.05em}}
 nav a{color:#aec3c6;padding:.65em 0;border-bottom:2px solid transparent}
 a{color:inherit;text-decoration:none}
 nav a[aria-current],a:hover{color:#ffcf8d;border-color:currentColor}
@@ -36,10 +37,68 @@ footer a{color:#edc794}
 @media(max-width:930px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){main{grid-template-columns:1fr;gap:1.65em}header{font-size:.68em}nav{margin-top:1em;gap:1em}h1{font-size:3.2em}}
 </style>
-<header><a href="./">Stray Signals</a><span>5,376 prints</span></header>
-<h1>Far afield</h1>
+<header><a href="./">Stray Signals · Far afield</a><div>
+<a href="?by=genre">Prints</a>
+<a id="gan" href="https://ragesoss.github.io/stray-signals-collection/gan/">Training</a>
+<a href="https://ragesoss.github.io/stray-signals-collection/gan/openings/">Covers</a>
+<a href="https://ragesoss.github.io/stray-signals-collection/gan/glitch/">Glitch</a>
+<a id="make" href="https://ragesoss.github.io/stray-signals-collection/gan/generate/">Make a print ↗</a>
+</div></header>
+<h1 id="title">Far afield</h1>
+<template id="feature">
+<style>
+#story{display:grid;grid-template-columns:1fr minmax(0,1.23fr);gap:clamp(20px,4vw,64px);align-items:center;margin:2.65em 0 2.2em}
+#story h1{font-size:clamp(4rem,7.8vw,7.1rem);margin:.16em 0}
+#story em{color:#ffcf8d}
+#story p{font-size:clamp(.95rem,1.35vw,1.125rem);max-width:44ch}
+#story .eyebrow,#source .eyebrow{text-transform:uppercase;color:#99d8d3;font-size:.75rem;letter-spacing:.14em}
+#triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#triptych span{font-variant-numeric:tabular-nums;color:#b1c7cd;font-size:.81em;display:block;margin-top:.42em}
+#triptych a:hover span{color:#ffcf8d}
+#story .action{display:inline-block;padding:.65em 1em;background:#ffcf8d;color:#101b23;border-radius:.33em;margin:1.1em 1em .3em 0;font-weight:600}
+#story .action:hover{background:#ffe3b9}
+#story .more{color:#ffcf8d;text-decoration:underline;text-underline-offset:.23em}
+#routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-bottom:3.4rem}
+#routes a{display:grid;grid-template-columns:clamp(80px,7.9vw,112px) minmax(0,1fr);align-items:center;gap:1em;border-top:1px solid #30414c;padding-top:1.2em}
+#routes strong{font:normal clamp(1.22rem,2.1vw,1.7rem)/1.15 Georgia,serif;letter-spacing:-.035em}
+#routes small{display:block;margin-top:.35em;line-height:1.4}
+#source{border-top:1px solid #30414c;padding-top:1.9em}
+#source h2{font-size:clamp(2.05rem,3.5vw,3.45rem);margin:.15em 0 .27em;letter-spacing:-.035em}
+#source + #lead{max-width:78ch}
+@media(max-width:920px){#story{margin:1.9em 0;grid-template-columns:1fr 1fr}#routes{gap:1rem}#routes a{grid-template-columns:65px 1fr;gap:.75em}}
+@media(max-width:760px){#story{grid-template-columns:1fr;margin:1.45em 0}#story h1{font-size:3.7rem}#story p{max-width:none}#story .action,#story .more{font-size:.92rem}#routes{grid-template-columns:1fr;gap:.85rem;margin-bottom:1.5rem}#routes a{padding-top:.8rem;gap:1rem}#routes strong{font-size:1.4rem}#routes small{margin-top:.18em}#source{padding-top:1.5rem}}
+</style>
+<section id="story">
+ <div>
+  <div class="eyebrow">Harmonium × Kaleidoblot</div>
+  <h1>Far <em>afield</em></h1>
+  <p>What does a fiddle tune look like? We trained a GAN on prints drawn by music. Now the tune chooses its cover, and the cover comes apart as the musicians stray from the score.</p>
+  <a class="action" href="gan/openings/">Change the score →</a><a class="more" href="gan/glitch/">Explore the glitches</a>
+ </div>
+ <div>
+  <div id="triptych">
+   <a href="gan/glitch/#walk/0"><img src="gan/glitch/thumb/0.webp" alt="A pale rose of concentric rings"><span>0:00 · Opening</span></a>
+   <a href="gan/glitch/#walk/6925"><img src="gan/glitch/thumb/6925.webp" alt="A crease cuts through the rings"><span>4:37</span></a>
+   <a href="gan/glitch/#walk/11000"><img src="gan/glitch/thumb/11000.webp" alt="The rings turn square in pink and green"><span>7:20</span></a>
+  </div>
+  <small>Three moments in <i>Mode Collapse</i> by Sage Ross</small>
+ </div>
+</section>
+<div id="routes">
+ <a href="gan/openings/#solventless-hop/AAB"><img src="gan/openings/thumb/solventless-hop-written.webp" alt=""><div><strong>Seven openings ↗</strong><small>Move a note, borrow a phrase or play the A part twice.</small></div></a>
+ <a href="gan/"><img src="gan/generate/examples/1033.webp" alt=""><div><strong>Learning the prints ↗</strong><small>Follow 48 inputs through 126 stages of training.</small></div></a>
+ <a href="gan/generate/#seed=1063"><img src="gan/generate/examples/1063.webp" alt=""><div><strong>Make a print ↗</strong><small>Browse 16 favourites or draw a new seed on your device.</small></div></a>
+</div>
+<section id="source"><span class="eyebrow">01 · The source collection</span><h2>5,376 prints from 77 performances</h2></section>
+</template>
+<script>
+if(!['by','genre','tune','order','study','at'].some(k=>new URLSearchParams(location.search).has(k))){
+ document.querySelector('#title').replaceWith(document.querySelector('#feature').content.cloneNode(true))
+}
+</script>
+
 <p id="lead">Seven fiddle tunes by Sage Ross. Eleven bands take each tune through 320 changes. Harmonium and Kaleidoblot draw the same performance side by side.</p>
-<nav aria-label="Browse"><a id="genre" href="./">By genre</a><a id="tune" href="?by=tune">By tune</a><a id="gan" href="https://ragesoss.github.io/stray-signals-collection/gan/">GAN gallery ↗</a><a id="make" href="https://ragesoss.github.io/stray-signals-collection/gan/generate/">Make a print ↗</a></nav>
+<nav aria-label="Browse"><a id="genre" href="?by=genre">By genre</a><a id="tune" href="?by=tune">By tune</a></nav>
 <main></main>
 <footer>
 <p>Arrangements and variations by <a href="https://github.com/ragesoss/mode-collapse/tree/81764a810fcbdaa62ebdba099eb80c03ae595389/tunes">Mode Collapse</a>. Compositions by Sage Ross under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
@@ -71,7 +130,7 @@ function index(rows){
    document.title=title(pick)+' · Far afield'
    $('lead').textContent=(pick==='techno'?'Each performance moves through all seven electronic styles. ':'')+
       'Choose the left print for Harmonium or the right for Kaleidoblot. Open the pair to compare both series.'
-   $('gan').before(add(document.querySelector('nav'),'a','Overview ↗','sheet.html?'+new URLSearchParams({[by]:pick,order:'overview'})))
+   add(document.querySelector('nav'),'a','Overview ↗','sheet.html?'+new URLSearchParams({[by]:pick,order:'overview'}))
  }
  const entries=inside?selected:[...new Set(rows.map(r=>r[by]))].map((v,i)=>{
    const group=rows.filter(r=>r[by]===v)
