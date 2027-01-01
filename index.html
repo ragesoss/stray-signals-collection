@@ -14,7 +14,9 @@ body{max-width:1330px;margin:auto;padding:clamp(16px,3.6vw,56px)}
 header,nav,.heading,.names{display:flex;align-items:baseline;justify-content:space-between;gap:.7em}
 header{font-size:.75em;text-transform:uppercase;color:#a4c4c5;letter-spacing:.15em}
 nav{justify-content:flex-start;gap:1.4em;flex-wrap:wrap;margin:1.8em 0 1em;border-bottom:1px solid #31404b}
-#gan{margin-left:auto;color:#ffcf8d}
+#gan{margin-left:auto}
+#gan,#make{color:#ffcf8d}
+@media(max-width:570px){nav{font-size:.85em}#gan{margin-left:0}}
 nav a{color:#aec3c6;padding:.65em 0;border-bottom:2px solid transparent}
 a{color:inherit;text-decoration:none}
 nav a[aria-current],a:hover{color:#ffcf8d;border-color:currentColor}
@@ -37,7 +39,7 @@ footer a{color:#edc794}
 <header><a href="./">Stray Signals</a><span>5,376 prints</span></header>
 <h1>Far afield</h1>
 <p id="lead">Seven fiddle tunes by Sage Ross. Eleven bands take each tune through 320 changes. Harmonium and Kaleidoblot draw the same performance side by side.</p>
-<nav aria-label="Browse"><a id="genre" href="./">By genre</a><a id="tune" href="?by=tune">By tune</a><a id="gan" href="https://ragesoss.github.io/stray-signals-collection/gan/">GAN gallery ↗</a></nav>
+<nav aria-label="Browse"><a id="genre" href="./">By genre</a><a id="tune" href="?by=tune">By tune</a><a id="gan" href="https://ragesoss.github.io/stray-signals-collection/gan/">GAN gallery ↗</a><a id="make" href="https://ragesoss.github.io/stray-signals-collection/gan/generate/">Make a print ↗</a></nav>
 <main></main>
 <footer>
 <p>Arrangements and variations by <a href="https://github.com/ragesoss/mode-collapse/tree/81764a810fcbdaa62ebdba099eb80c03ae595389/tunes">Mode Collapse</a>. Compositions by Sage Ross under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

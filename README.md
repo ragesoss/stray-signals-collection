@@ -14,9 +14,12 @@ The index uses small paired previews. A series loads larger WebPs as you scroll.
 
 [Watch the GAN training run](https://ragesoss.github.io/stray-signals-collection/gan/). One StyleGAN2-ADA model starts from random weights and learns from 2,304 prints by each visualizer. It sees 256 × 256 images without labels. Eleven complete performances, one per genre, stay out of training. The same 48 random inputs return in every snapshot. Follow a single position over time or compare any two stages.
 
+[Make a print](https://ragesoss.github.io/stray-signals-collection/gan/generate/) with the final generator. Browse 16 seeds chosen by Sage Ross, enter your own number or try a random one. The first generation loads about 62 MB to run locally. You can save a PNG, share a link to its seed or [download the full-precision generator](https://github.com/ragesoss/stray-signals-collection/releases/tag/far-afield-1000).
+
 ## Credits
 
 - Sage Ross composed [Chatbot Psychosis, Cognitive Surrender, Em’s Dash, Mode Collapse, Perplexity Waltz, Shitposter’s Hornpipe and Solventless Hop](https://github.com/ragesoss/mode-collapse/tree/81764a810fcbdaa62ebdba099eb80c03ae595389/tunes), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mode Collapse arranged, varied and performed them.
 - Stray Signals made Harmonium after [Jeff Palmer’s description of his drawing process](https://jpalmer.dev/2022/07/harmonium/).
 - Kaleidoblot adapts [Akshay Nair’s six original films](https://ediblemonad.dev/creative-coding/kaleidoblot) and [source](https://git.ediblemonad.dev/art-playground-love/tree/art/kaleidoscope?id=0b30f1d0e66e3019f94b929cf1a2f54d788e108f) for musical performance.
 - The browser renderer includes code from [Stray Signals](stray-signals-license.txt) and adaptations of Akshay Nair’s Kaleidoblot, Entropy and Flow under the [MIT notice](kaleidoblot-license.txt).
+- The final generator uses [NVIDIA StyleGAN2](gan/generate/nvidia-license.txt) for noncommercial research and evaluation. The browser uses [ONNX Runtime Web](gan/generate/runtime/LICENSE) and its [third-party components](gan/generate/runtime/ThirdPartyNotices.txt).
