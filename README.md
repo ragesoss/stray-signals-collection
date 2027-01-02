@@ -1,14 +1,16 @@
 # Far afield
 
-[Make a print with Spindle](https://ragesoss.github.io/stray-signals-collection/spindle/) · [Download Spindle](https://github.com/ragesoss/stray-signals-collection/releases/tag/spindle-v1-1000) · [Explore Far afield](https://ragesoss.github.io/stray-signals-collection/)
+[Make a print with Spindle](https://ragesoss.github.io/stray-signals-collection/spindle/) · [Download Spindle](https://github.com/ragesoss/stray-signals-collection/releases/tag/spindle-v1-8000) · [Explore Far afield](https://ragesoss.github.io/stray-signals-collection/)
 
-Seven fiddle tunes gave us 5,376 drawings. We taught two models to make new prints from them. **Spindle** is the generator we use now.
+Seven fiddle tunes gave us 5,376 drawings. We taught two models to make new prints from them. **Spindle at 8,000 kimg** is the generator we use now.
 
-[![Seed 2043](spindle/examples/2043.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2043) [![Seed 2258](spindle/examples/2258.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2258) [![Seed 2053](spindle/examples/2053.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2053)
+[![Seed 2043](spindle/examples/2043.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2043&kimg=8000) [![Seed 2258](spindle/examples/2258.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2258&kimg=8000) [![Seed 2053](spindle/examples/2053.webp)](https://ragesoss.github.io/stray-signals-collection/spindle/#seed=2053&kimg=8000)
 
 Try one of sixteen prints or choose your own seed. Change the shape and ink, save a PNG or copy a link to the settings. The first draw loads about 2.54 MB and runs locally. Browsing the examples loads no model.
 
 Spindle started from random weights and trained on 4,608 original prints. You can use it in commercial projects. The [code is BSD-2-Clause](spindle/LICENSE.txt). Sage Ross dedicated the [weights and calibration to CC0](spindle/NOTICES.md). See the [model card](spindle/MODEL.md) to make a reproducible cover for a written tune, add a live worker or verify the CPU sampler.
+
+Spindle has now seen eight million training images, counting repeat visits. Explore the same seeds in the [1,000 kimg gallery](https://ragesoss.github.io/stray-signals-collection/spindle-1000/) or get the [earlier release](https://github.com/ragesoss/stray-signals-collection/releases/tag/spindle-v1-1000). Links made before the update keep their original prints.
 
 ## The first experiment
 

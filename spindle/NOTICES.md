@@ -1,4 +1,4 @@
-# Spindle v1 · 1,000 kimg
+# Spindle v1 · 8,000 kimg
 
 Released by Sage Ross on 1 January 2027. Use Spindle to make and distribute covers, including in commercial projects. You can also modify the generator, run it locally or ship it with a player.
 
@@ -8,13 +8,13 @@ Copyright © 2027 Sage Ross. Original Spindle software, including its Python sam
 
 ## Weights and calibration
 
-Sage Ross, the affirmer, applies [CC0 1.0 Universal](CC0-1.0.txt) to the generator weights, layout and calibration of `spindle-v1-spindle-01-1000000`, to the extent of his rights in these files, including the fallback public licence where applicable. The exact files are identified below by SHA-256.
+Sage Ross, the affirmer, applies [CC0 1.0 Universal](CC0-1.0.txt) to the generator weights, layout and calibration of `spindle-v1-spindle-01-8000000`, to the extent of his rights in these files, including the fallback public licence where applicable. The exact files are identified below by SHA-256.
 
     f9b877eccc60e90c8ca0b5b0f2acb92c40a79795aa766e82cf4795dc142aa147  bends.json
-    711e5f7993d7faccc7339cfe66fcb34b1982fbae67e8a1c022f46d17c3de9cec  model.json
-    ec72a69eef4cb34e3bcfdf908df957bc44061714847294929907d75ce67a6323  profiles.json
-    38468449964ea942ad707919da94e41e09b245a012484664747e22d3d40f92e1  spindle.safetensors
-    9c7e8d71e6a5ae8b73eaa7c28adfb23da19b31d44c0b7b44728a72dbf939a4a9  weights.bin
+    996f0caff3043e1660f9eb1c2d8dff94437c10ad151fc131a86dd291ae81c180  model.json
+    e1dd5eb83fa7802c2bb7dfc5946097e56b92f772c5f78e53d56e649e605b11ab  profiles.json
+    fb114002e692809615946709bce75e16fd57d0e5ebb834d0f2112c7b6865a912  spindle.safetensors
+    596cc6d31586fac4cd13a00d144975a8cf8b55bea7a12122188ff3ca14f38305  weights.bin
 
 ## Finished prints
 

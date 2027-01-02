@@ -92,7 +92,7 @@ footer{border-top:1px solid var(--line);padding-top:1.2em;color:var(--muted);fon
 <main>
 <section class="studio" id="studio">
  <div>
-  <div class="kicker">Spindle · 1,000 kimg</div>
+  <div class="kicker">Spindle · 8,000 kimg</div>
   <h1>Make a <em>print</em></h1>
   <p>Each seed gives the model a starting point. Try a number, let chance choose one, or browse <a href="#selection">the selection</a>.</p>
   <form id="form" novalidate>
@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);padding-top:1.2em;color:var(--muted);fon
    <span id="empty" hidden>Choose Generate print to draw this seed.</span>
   </div>
   <figcaption><span id="caption">Seed 2043</span><span id="kind">Studio PNG · 256 × 256</span></figcaption>
-  <div id="tools" class="actions"><a class="save" id="save" download="spindle-v1-1000-2043.png" href="examples/2043.png">Save PNG ↓</a><button id="copy">Copy print link</button></div>
+  <div id="tools" class="actions"><a class="save" id="save" download="spindle-v1-8000-2043.png" href="examples/2043.png">Save PNG ↓</a><button id="copy">Copy print link</button></div>
  </figure>
 </section>
 <section id="history" hidden>
@@ -136,21 +136,21 @@ footer{border-top:1px solid var(--line);padding-top:1.2em;color:var(--muted);fon
 <section class="model" id="model">
  <div>
   <h2>Spindle</h2>
-  <p>Seven fiddle tunes played by eleven bands gave us two collections of drawings. Spindle learned from 4,608 of those prints, visiting them a million times in all. It started with random weights.</p>
+  <p>Seven fiddle tunes played by eleven bands gave us two collections of drawings. Spindle learned from 4,608 of those prints, visiting them eight million times in all. It started with random weights.</p>
   <p>The same seed always starts in the same place. The two controls change a pair of layers for a single print. Set both to zero to get back to the beginning. Studio and browser pixels can differ slightly in rounding.</p>
-  <p class="note">Looking for a seed from our first experiment? Open the <a href="../gan/generate/first.html">original generator</a> under its original terms.</p>
+  <p class="note">Revisit <a href="../spindle-1000/">Spindle at 1,000 kimg</a> or the <a href="../gan/generate/first.html">first Far afield generator</a>. Each uses its original weights and terms.</p>
  </div>
  <div>
   <div class="links">
-   <a href="https://github.com/ragesoss/stray-signals-collection/releases/download/spindle-v1-1000/spindle-v1-1000.zip">Get Spindle ↓<small>CPU + browser · ZIP</small></a>
-   <a href="https://github.com/ragesoss/stray-signals-collection/releases/tag/spindle-v1-1000">Release and checksums ↗</a>
-   <a href="https://github.com/ragesoss/stray-signals-collection/blob/spindle-v1-1000/spindle/MODEL.md">Generate a cover from a tune ↗</a>
+   <a href="https://github.com/ragesoss/stray-signals-collection/releases/download/spindle-v1-8000/spindle-v1-8000.zip">Get Spindle ↓<small>CPU + browser · ZIP</small></a>
+   <a href="https://github.com/ragesoss/stray-signals-collection/releases/tag/spindle-v1-8000">Release and checksums ↗</a>
+   <a href="https://github.com/ragesoss/stray-signals-collection/blob/spindle-v1-8000/spindle/MODEL.md">Generate a cover from a tune ↗</a>
   </div>
-  <p class="note">Spindle supports commercial use. The code is <a href="LICENSE.txt">BSD-2-Clause</a>. The weights and calibration are <a href="CC0-1.0.txt">CC0</a>. See the <a href="https://github.com/ragesoss/stray-signals-collection/blob/spindle-v1-1000/spindle/NOTICES.md">terms and source credits</a> for details.</p>
+  <p class="note">Spindle supports commercial use. The code is <a href="LICENSE.txt">BSD-2-Clause</a>. The weights and calibration are <a href="CC0-1.0.txt">CC0</a>. See the <a href="https://github.com/ragesoss/stray-signals-collection/blob/spindle-v1-8000/spindle/NOTICES.md">terms and source credits</a> for details.</p>
  </div>
 </section>
 </main>
 <footer><span>Far afield · Sage Ross · Mode Collapse · Stray Signals</span><a href="https://github.com/ragesoss/stray-signals-collection#credits">Credits ↗</a></footer>
 <noscript>Use JavaScript to choose examples or generate a print. The download works without JavaScript.</noscript>
-<script type="module" src="print.mjs"></script>
+<script type="module" src="print.mjs?v=8000"></script>
 </html>

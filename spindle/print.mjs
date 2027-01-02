@@ -14,6 +14,7 @@ function key({seed,shape=0,ink=0}) {
   const params = new URLSearchParams({seed})
   if (shape) params.set('shape',shape)
   if (ink) params.set('ink',ink)
+  params.set('kimg','8000')
   return '#' + params
 }
 function label({seed,shape=0,ink=0}) {
@@ -60,7 +61,7 @@ function display(input, draw) {
   if (src) {
     el('print').src = el('save').href = src
     el('print').alt = label(input)
-    el('save').download = 'spindle-v1-1000-'+seed+(shape||ink ? '-s'+shape+'-i'+ink : '')+'.png'
+    el('save').download = 'spindle-v1-8000-'+seed+(shape||ink ? '-s'+shape+'-i'+ink : '')+'.png'
   }
   el('caption').textContent = label(input)
   el('kind').textContent = src ? (draw ? 'Browser' : 'Studio PNG') + ' · 256 × 256' : ''
@@ -73,6 +74,15 @@ function display(input, draw) {
 function navigate() {
   if (['#selection','#model'].includes(location.hash) && current) return
   const params = new URLSearchParams(location.hash.slice(1))
+  // Unversioned links were shared by the first Spindle gallery.
+  if (params.has('seed') && (!params.has('kimg') || params.get('kimg')==='1000')) {
+    location.replace('../spindle-1000/'+location.hash)
+    return
+  }
+  if (params.has('kimg') && params.get('kimg')!=='8000') {
+    display({seed:2043})
+    return status('This link names an unknown Spindle version.',true)
+  }
   const input = {seed:params.has('seed') ? readSeed(params.get('seed')) : 2043}
   for (const axis of axes) {
     const value = Number(params.get(axis))

@@ -1,12 +1,12 @@
-# Spindle v1 · 1,000 kimg
+# Spindle v1 · 8,000 kimg
 
-**Far afield · 1 January 2027.** [Try a print](https://ragesoss.github.io/stray-signals-collection/spindle/) · [Download the complete generator](https://github.com/ragesoss/stray-signals-collection/releases/download/spindle-v1-1000/spindle-v1-1000.zip) · [Terms and credits](NOTICES.md)
+**Far afield · 1 January 2027.** [Try a print](https://ragesoss.github.io/stray-signals-collection/spindle/) · [Download the complete generator](https://github.com/ragesoss/stray-signals-collection/releases/download/spindle-v1-8000/spindle-v1-8000.zip) · [Terms and credits](NOTICES.md)
 
 Spindle makes abstract cover art from a seed. A separate score mapping supplies a vector for a written tune. Start with a still. Hosts can optionally let a listener open a worker and follow a changing performance. Original software is BSD-2-Clause. The weights and calibration are CC0 1.0. The first Far afield release retains its own terms.
 
 ## Provenance and limits
 
-This is the moving average at 1,000,000 real presentations (62,500
+This is the moving average at 8,000,000 real presentations (500,000
 optimizer steps per network) in a single independent run. The 631,803-parameter
 generator started from random seed 27. It uses ordinary convolutions, nearest
 upsampling, partial half-turn symmetry, additive skips and fixed inference
@@ -19,17 +19,23 @@ were held out. Sixteen seeds selected at 320 kimg were measured again at this ch
 Pair these weights with their own calibration. Two new tunes were used only for evaluation.
 
 All 384 consecutive seeds from 2000 through 2383 gave distinct images.
-None matched a source exactly. 35 had a close generated
-neighbour and 36 a close training neighbour at absolute
+None matched a source exactly. 73 had a close generated
+neighbour and 49 a close training neighbour at absolute
 layout correlation ≥ 0.80. Repeated layouts warrant individual review.
 Across nine tunes, the median one-semitone change was
-1.66 per channel out of 255. A large pitch edit can
-substantially change a cover. The short silent desktop trial in `browser.json`
+1.27 per channel out of 255. In the largest case, one semitone changed a
+cover by 33.36. The closest two different tunes were 23.41 apart. The short silent desktop trial in `browser.json`
 does not establish audio continuity under real device loads. Keep a still available.
+
+### Moving from 1,000 kimg
+
+The [previous Spindle release](https://github.com/ragesoss/stray-signals-collection/releases/tag/spindle-v1-1000) uses the same seed and score interfaces. The generator continued training on the original split. Replace the weights, manifest and profiles together. Each version gives different pixels for the same seed. Keep earlier weights or the finished PNG to reproduce a prior cover. The [archived gallery](https://ragesoss.github.io/stray-signals-collection/spindle-1000/) still runs the earlier model.
+
+The 8,000 kimg model often draws concentric forms and fine line work. In the same 384 seeds, the earlier model had 35 close generated neighbours and 36 close training neighbours by the same test. Check individual outputs for repeated layouts and resemblance to sources. A layout match does not imply identical detail or colour.
 
 ### Browser observations
 
-The eight assets total 2,540,685 bytes. On the training desktop, a local headless Chromium 148 worker drew its first print in 119 ms. The process tree peaked 38.2 MiB above its baseline and remained 35.9–37.3 MiB above while active. Terminating each of three workers left 22.6–25.1 MiB above baseline at the measurement times. Browser reclamation can lag. No audio-clock gaps or reported underruns occurred in the 21-second silent test with an update every six seconds. Network transfer, physical devices and long sessions can behave differently.
+The eight assets total 2,540,684 bytes. On the training desktop, a local headless Chromium 148 worker drew its first print in 118 ms. The process tree peaked 42.5 MiB above its baseline and remained 35.5–39.2 MiB above while active. Terminating each of three workers left 24.6–26.7 MiB above baseline at the measurement times. Browser reclamation can lag. No audio-clock gaps or reported underruns occurred in the 21-second silent test with an update every six seconds. Network transfer, physical devices and long sessions can behave differently.
 
 ## Draw and verify
 

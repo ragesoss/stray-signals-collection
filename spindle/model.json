@@ -1,5 +1,5 @@
 {
-  "id": "spindle-v1-spindle-01-1000000",
+  "id": "spindle-v1-spindle-01-8000000",
   "layers": [
     {
       "kernel": [
@@ -120,7 +120,7 @@
       "rgb": true
     }
   ],
-  "checkpoint": "70e2442c565d7e0e78957ea364dd855269d016aa5cb279b9e7db5cb011162ba0",
+  "checkpoint": "f1a78c9bea9afd6a4f4f852ae0b3ada28deb009c371583e5765fbfc5b3ed7ac9",
   "source": {
     "rule": "far-afield/1",
     "manifest": "208883d1a28f6d12205aa238e675a9050fec4bcddb381bb8b540e61142643839",
@@ -140,6 +140,6 @@
   },
   "hashes": {
     "conv.wasm": "d76b68fdee55f7c0cb3927a8b6771846611f78e38051c37ddc9650f62250d257",
-    "weights.bin": "9c7e8d71e6a5ae8b73eaa7c28adfb23da19b31d44c0b7b44728a72dbf939a4a9"
+    "weights.bin": "596cc6d31586fac4cd13a00d144975a8cf8b55bea7a12122188ff3ca14f38305"
   }
 }
